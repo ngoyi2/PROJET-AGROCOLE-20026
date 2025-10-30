@@ -22,10 +22,10 @@ ctk.set_appearance_mode("Dark")
 
 champs = tk.Tk()
 champs.geometry("2000x900")
-champs.title("FNG FERME AGRICOL")
+champs.title("FNG FERME AGRICOl")
 Image_Tk = tk.PhotoImage(file="MY_IMAGES\\fleur kabakudi.png")
 champs.iconphoto(True, Image_Tk)
-champs.config(bg='gray40')
+champs.config(bg="gray40")
 
 imge1 = tk.PhotoImage(file="MY_IMAGES\\fleur1.png")
 btimage = tk.PhotoImage(file="MY_IMAGES\\mangue.png", width=70, height=90)
@@ -34,7 +34,7 @@ colection1 = tk.PhotoImage(file="MY_IMAGES/colection3.png")
 colection2 = tk.PhotoImage(file="MY_IMAGES/colection5.png")
 
 label_1 = Label(champs, bg="cyan", image=imge1, bd=340)
-#ans = messagebox(message='Do You Want To Leave\This registration Form?')
+#ans = messagebox(message="Do You Want To Leave\This registration Form?")
 #if ans:
 
 compteur = 0
@@ -176,9 +176,12 @@ def database():
     RECOLTEREEL TEXT, 
     Depences_effectuer TEXT, 
     Detail_sur_les_Depences TEXT, 
+    Strategie_et_mesure_aprensdre TEXT,
     Date TEXT,
     CONSTRAINT nom_produit FOREIGN KEY (nom_produit) REFERENCES Produits(nom_produit))              
     """)
+
+    #cursor.execute(""" ALTER TABLE Emplacement ADD COLUMN Strategie_et_mesure_aprensdre TEXT """)
     conn.commit()
     conn.close()
 
@@ -191,16 +194,16 @@ def add_data(nom_produit, id_produit, fournisseur,prix_produit ,quantite_produit
     conn.close()
 
 
-# &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& debut page animmee$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+# &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& debut page animmeeFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFcFc
 #def annimmee_page():
 #    fenetre = tk.Frame(champs)
 #
 #    # Chargez le GIF
-#    # Remplacez 'votre_gif.gif' par le chemin de votre fichier GIF
-#    gif_path = 'GIF_IMAGES/notification.gif'
+#    # Remplacez "votre_gif.gif" par le chemin de votre fichier GIF
+#    gif_path = "GIF_IMAGES/notification.gif"
 #    gif = Image.open(gif_path)
 #
-#    gif_pa = 'GIF_IMAGES/bon.gif'
+#    gif_pa = "GIF_IMAGES/bon.gif"
 #    gif1 = Image.open(gif_pa)
 #
 #    # Créez un label pour afficher le GIF
@@ -246,7 +249,7 @@ gif_pa = "GIF_IMAGES//notification.gif"
 
 class SmallGifLabel(tk.Label):
     def __init__(self, master, gif_path, size, text=""):
-        tk.Label.__init__(self, master, text=text, compound="center", bg='gray12')
+        tk.Label.__init__(self, master, text=text, compound="center", bg="gray12")
 
 
         # Charger le GIF et le décomposer en frames
@@ -299,42 +302,42 @@ def cofirmation_box(message):
     confirmation_box_fr = tk.Frame(champs,highlightbackground="gray12",
                                    highlightcolor="cyan", highlightthickness=3)
 
-    message_lab = tk.Label(confirmation_box_fr,text=message, font=('Bold',15))
+    message_lab = tk.Label(confirmation_box_fr,text=message, font=("Bold",15))
     message_lab.pack(pady=20)
 
-    concel_btn = tk.Button(confirmation_box_fr, text='Cancel',font=('Bold',15),bd=0,bg='red',fg='white',
+    concel_btn = tk.Button(confirmation_box_fr, text="Cancel",font=("Bold",15),bd=0,bg="red",fg="white",
                            command=lambda:action(False))
     concel_btn.place(x=50,y=160)
 
-    yes_btn = tk.Button(confirmation_box_fr, text='Yes', font=('Bold', 15), bd=0, bg='red', fg='white',
+    yes_btn = tk.Button(confirmation_box_fr, text="Yes", font=("Bold", 15), bd=0, bg="red", fg="white",
                         command=lambda:action(True))
     yes_btn.place(x=190, y=160,width=80)
 
     confirmation_box_fr.place(x=100,y=120,width=320,height=220)
-    #print('code reached st line 35')
+    #print("code reached st line 35")
 
     champs.wait_window(confirmation_box_fr)
-    #print('code reached st line 37')
+    #print("code reached st line 37")
     return answer.get()
 
 def message_box(message):
     message_box_fm = tk.Frame(champs, highlightbackground="gray12",
-                                   highlightcolor="cyan", highlightthickness=3,bg='#fff')
+                                   highlightcolor="cyan", highlightthickness=3,bg="#fff")
 
-    close_btn = tk.Button(message_box_fm, text='Ok', font=('Bold', 15),bd=0, bg='#fff',fg='gray12',command=lambda:message_box_fm.destroy())
+    close_btn = tk.Button(message_box_fm, text="Ok", font=("Bold", 15),bd=0, bg="#fff",fg="gray12",command=lambda:message_box_fm.destroy())
     close_btn.place(x=280, y=0)
 
-    my_label = SmallGifLabel(message_box_fm, gif_pa, petite_taillea,text='Message !\t\t')# text="\n \n \n \n FELICITATION \nPRODUIT ENREGISTRER \nAVEC SUCEE !" )
+    my_label = SmallGifLabel(message_box_fm, gif_pa, petite_taillea,text="Message !\t\t")# text="\n \n \n \n FELICITATION \nPRODUIT ENREGISTRER \nAVEC SUCEE !" )
     my_label.place(x=28, y=20, width=260, height=120)
-    my_label.config(bg='#fff', fg='#000',font=('Bold', 14))
+    my_label.config(bg="#fff", fg="#000",font=("Bold", 14))
 
     eror_label = tk.Label(message_box_fm,text=message)  # text="\n \n \n \n FELICITATION \nPRODUIT ENREGISTRER \nAVEC SUCEE !" )
     eror_label.place(x=28, y=135, width=260, height=40)
-    eror_label.config(bg='#fff', fg='red', font=('Bold',12))
+    eror_label.config(bg="#fff", fg="red", font=("Bold",12))
 
     #my_label.pack(pady=50)
 
-    #message_lab = tk.Label(message_box_fm, text=message, font=('Bold', 15))
+    #message_lab = tk.Label(message_box_fm, text=message, font=("Bold", 15))
     #message_lab.pack(pady=50)
 
     message_box_fm.place(x=100, y=120, width=320, height=200)
@@ -389,34 +392,34 @@ def page_produits():
         tp=total_prix_ent.get()
 
         if nom_p == "Choisissez une culture" or nom_p == "":
-            nom_produit_ent.configure(border_color='red')
+            nom_produit_ent.configure(border_color="red")
             nom_produit_ent.focus()
             #messagebox.showerror("Erreur", "Veuillez choisir un Nom de Produit.")
             message_box(message="Erreur, \nLe Champs Nom est Vide")
         elif id_p == "":
-            id_de_produit_ent.configure(border_color='red')
+            id_de_produit_ent.configure(border_color="red")
             id_de_produit_ent.focus()
         elif fournisseur_p == "":
-            fournisseur_produit_ent.configure(border_color='red')
+            fournisseur_produit_ent.configure(border_color="red")
             fournisseur_produit_ent.focus()
             #messagebox.showerror("Erreur", "Veuillez remplir le nom de fournisseur.")
             message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
         elif check_if_id_allready_exist(id_produit_a_verifier=id_p):
-            id_de_produit_ent.configure(border_color='red')
+            id_de_produit_ent.configure(border_color="red")
             id_de_produit_ent.focus()
             message_box(message=f"Erreur,l'ID {id_p} existe déjà. \nVeuillez utiliser un autre ID.")
             #messagebox.showerror("Erreur", f"Le produit avec \n l'ID {id_p} existe déjà. \nVeuillez utiliser \nun autre ID.")
         elif check_if_name_allready_exist(nom_produit_a_verifier=nom_p):
-            nom_produit_ent.configure(border_color='red')
+            nom_produit_ent.configure(border_color="red")
             nom_produit_ent.focus()
-            #messagebox.showerror("Erreur", f"Le produit \n'{nom_p}' est déjà enregistré. ")
+            #messagebox.showerror("Erreur", f"Le produit \n"{nom_p}" est déjà enregistré. ")
             message_box(message=f"Erreur,le nom {nom_p} existe déjà. \nVeuillez utiliser un autre Nom")
         else:
             add_data(nom_produit=nom_p,
                      id_produit=id_p,
                      fournisseur=fournisseur_p,prix_produit=px,quantite_produit=qt,total_prix=tp)
-            message_box(message=f'Felicitation,{nom_p} a été enregistré \navec succès !')
-            nom_produit_ent.set('Choisissez une culture')
+            message_box(message=f"Felicitation,{nom_p} a été enregistré \navec succès !")
+            nom_produit_ent.set("Choisissez une culture")
             id_de_produit_ent.configure(state=ctk.NORMAL)
             id_de_produit_ent.delete(0, ctk.END)
             fournisseur_produit_ent.delete(0, ctk.END)
@@ -429,24 +432,24 @@ def page_produits():
         live.config(bg="red")
 
     def couleur2(event):
-        live.config(bg='gray12')
+        live.config(bg="gray12")
 
-    produit = tk.Frame(champs, bg='gray12', bd=7)
+    produit = tk.Frame(champs, bg="gray12", bd=7)
 
     scrollbar = tk.Scrollbar(produit)
     scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
     titre = Label(produit, text="PAGE GESTION LOGISTIQUE  AGRICOLES FNG FERME", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.place(x=140, y=0, width=900, height=30)
-    live = tk.Button(produit, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(produit, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", coulleur1)
     live.bind("<Leave>", couleur2)
 
     options = ["Haricot", "Pommes de terre", "Maïs", "Tomate", "Soja", "Riz", "Amarente", "Oseil", "Gourge", "Gombo",
-               "Choux", 'Obrgeine', 'Amorel', 'Matembele', 'Epinard']
+               "Choux", "Obrgeine", "Amorel", "Matembele", "Epinard"]
 
-    nom_produit = Label(produit, text="Nom de Produit Entrant semances a reproduire", font=("Arial", 20), bg='gray12', fg='#fff')
+    nom_produit = Label(produit, text="Nom de Produit Entrant semances a reproduire", font=("Arial", 20), bg="gray12", fg="#fff")
     nom_produit.place(x=50, y=90)
     nom_produit_ent = ctk.CTkComboBox(master=produit,
                                       values=options,
@@ -454,18 +457,18 @@ def page_produits():
                                       state=NORMAL,
                                       height=40,
                                       font=("Arial", 20),
-                                      corner_radius=20, border_color='yellow',
+                                      corner_radius=20, border_color="yellow",
                                       border_width=2)
     nom_produit_ent.place(x=50, y=150)
     nom_produit_ent.bind("<Key>", lambda event: remove_highlight_warning(nom_produit_ent))
 
-    id_de_produit = Label(produit, text="ID de Produit", font=("Arial", 20), bg='gray12', fg='#fff')
+    id_de_produit = Label(produit, text="ID de Produit", font=("Arial", 20), bg="gray12", fg="#fff")
     id_de_produit.place(x=50, y=290)
     id_de_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40)
     id_de_produit_ent.place(x=50, y=350)
 
     def generate_id_number():
-        generated_id = ''
+        generated_id = ""
         for _ in range(4):
             generated_id += str(random.randint(0, 9))
 
@@ -488,31 +491,31 @@ def page_produits():
         except ValueError:
             total_prix_ent.configure(placeholder_text=" Total est 0.0 fc")
 
-    fournisseur_produit = Label(produit, text="Nom de fournisseur", font=("Arial", 20), bg='gray12', fg='#fff')
+    fournisseur_produit = Label(produit, text="Nom de fournisseur", font=("Arial", 20), bg="gray12", fg="#fff")
     fournisseur_produit.place(x=420, y=290)
     fournisseur_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,
-                                           placeholder_text="entrer le nom de fournisseur", border_color='yellow',
+                                           placeholder_text="entrer le nom de fournisseur", border_color="yellow",
                                            border_width=2)
     fournisseur_produit_ent.place(x=390, y=350)
     fournisseur_produit_ent.bind("<Key>", lambda event: remove_highlight_warning(fournisseur_produit_ent))
     # prix produit
-    prix_produit = Label(produit, text="Prix de Produit", font=("Arial", 20), bg='gray12', fg='#fff')
+    prix_produit = Label(produit, text="Prix de Produit", font=("Arial", 20), bg="gray12", fg="#fff")
     prix_produit.place(x=50, y=410)
-    prix_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="Entree le prix de produits", border_color='yellow',border_width=2)
+    prix_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="Entree le prix de produits", border_color="yellow",border_width=2)
     prix_produit_ent.place(x=50, y=460)
     prix_produit_ent.bind("<Key>", lambda event: remove_highlight_warning(nom_produit_ent))
     prix_produit_ent.bind("<KeyRelease>",calculate_total_amount)
     # total prix
-    total_prix = Label(produit, text="Total Prix", font=("Arial", 20), bg='gray12', fg='#fff')
+    total_prix = Label(produit, text="Total Prix", font=("Arial", 20), bg="gray12", fg="#fff")
     total_prix.place(x=420, y=410)
-    total_prix_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="entrer la quantites de produit", border_color='yellow',border_width=2)
+    total_prix_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="entrer la quantites de produit", border_color="yellow",border_width=2)
     total_prix_ent.place(x=390, y=460)
     total_prix_ent.bind("<Key>", lambda event: remove_highlight_warning(fournisseur_produit_ent))
 
 
-    qt_produit = Label(produit, text="Quantite Produit", font=("Arial", 20), bg='gray12', fg='#fff')
+    qt_produit = Label(produit, text="Quantite Produit", font=("Arial", 20), bg="gray12", fg="#fff")
     qt_produit.place(x=50, y=520)
-    qt_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="entrer la quantites de produit", border_color='yellow',border_width=2)
+    qt_produit_ent = ctk.CTkEntry(produit, font=("Arial", 20), corner_radius=20, width=290, height=40,placeholder_text="entrer la quantites de produit", border_color="yellow",border_width=2)
     qt_produit_ent.place(x=50, y=560)
     qt_produit_ent.bind("<Key>", lambda event: remove_highlight_warning(fournisseur_produit_ent))
     qt_produit_ent.bind("<KeyRelease>",calculate_total_amount)
@@ -535,7 +538,7 @@ def page_produits():
     chemin_photos = ["MY_IMAGES/fleur kabakudi.png", "MY_IMAGES/fleur1.png", "MY_IMAGES/Screenshot_20250625-173837.jpg",
                      "MY_IMAGES/Screenshot_20250823-163958.jpg", "MY_IMAGES/Screenshot_20250829-210511.jpg",
                      "MY_IMAGES/Screenshot_20250907-172704.jpg", "MY_IMAGES/Screenshot_20250904-215017.jpg",
-                     'MY_IMAGES/ditala.jpg', 'MY_IMAGES/fruits.jpg', 'MY_IMAGES/mayang.jpg']
+                     "MY_IMAGES/ditala.jpg", "MY_IMAGES/fruits.jpg", "MY_IMAGES/mayang.jpg"]
     photos = []
     for chemin in chemin_photos:
         image = Image.open(chemin)
@@ -587,11 +590,11 @@ def liste_produits():
             return
 
         if search_option == "ID":
-            query = f"SELECT * FROM Produits WHERE id_produit LIKE '%{search_term}%'"
+            query = f"SELECT * FROM Produits WHERE id_produit LIKE "%{search_term}%""
         elif search_option == "Name":
-            query = f"SELECT * FROM Produits WHERE nom_produit LIKE '%{search_term}%'"
+            query = f"SELECT * FROM Produits WHERE nom_produit LIKE "%{search_term}%""
         elif search_option == "Id Fournisseur":
-            query = f"SELECT * FROM Produits WHERE fournisseur LIKE '%{search_term}%'"
+            query = f"SELECT * FROM Produits WHERE fournisseur LIKE "%{search_term}%""
         else:
             messagebox.showerror("Erreur", "Option de recherche invalide.")
             return
@@ -604,7 +607,7 @@ def liste_produits():
             messagebox.showwarning("Avertissement", "Veuillez sélectionner un produit à supprimer.")
             return
 
-        product_id = product_tree.item(selected_item)['values'][1]
+        product_id = product_tree.item(selected_item)["values"][1]
 
         confirmation = messagebox.askyesno("Confirmer la suppression",
                                            f"Êtes-vous sûr de vouloir supprimer le produit avec l'ID {product_id} ?")
@@ -621,7 +624,7 @@ def liste_produits():
         liste_prod.destroy()
         champs.update()
 
-    liste_prod = tk.Frame(champs, bg='red')
+    liste_prod = tk.Frame(champs, bg="red")
 
     list_frame = ttk.LabelFrame(liste_prod, text="Liste des Produits")
     list_frame.place(x=0, y=0, width=1200, height=900)
@@ -652,9 +655,9 @@ def liste_produits():
     search_button = ctk.CTkButton(action_frame, text="Rechercher", command=search_products, width=150, height=30)
     search_button.place(x=0, y=90)
 
-    options = ['ID', 'Name', 'Id Fournisseur']
+    options = ["ID", "Name", "Id Fournisseur"]
     find_by_option_ent = ctk.CTkComboBox(master=action_frame, values=options, width=160, state=NORMAL, height=40,
-                                         font=("Arial", 16), corner_radius=20, border_color='yellow', border_width=2)
+                                         font=("Arial", 16), corner_radius=20, border_color="yellow", border_width=2)
     find_by_option_ent.set("Name")
     find_by_option_ent.place(x=0, y=140)
 
@@ -669,9 +672,9 @@ def liste_produits():
         live.config(bg="red")
 
     def couleur2(event):
-        live.config(bg='gray12')
+        live.config(bg="gray12")
 
-    live = tk.Button(action_frame, text='X', bd=0, bg='gray53', fg='white', font=("Arial", 13),
+    live = tk.Button(action_frame, text="X", bd=0, bg="gray53", fg="white", font=("Arial", 13),
                      command=forwaard_to_champs)
     live.place(x=119, y=0, width=40)
     live.bind("<Enter>", coulleur1)
@@ -778,17 +781,17 @@ def RecolteVentePage():
                         prix_unitaire REAL,
                         montant_total REAL,
                         date_recolte TEXT,
-                        type TEXT DEFAULT 'recolte',
+                        type TEXT DEFAULT "recolte",
                         CONSTRAINT fk_produit
                             FOREIGN KEY (nom_produit)
                             REFERENCES Produits(nom_produit)
                     )
                 """)
 
-                # Ajout de la colonne 'type' si elle manque (pour les anciens schémas)
+                # Ajout de la colonne "type" si elle manque (pour les anciens schémas)
                 cursor.execute("PRAGMA table_info(Recoltes_Ventes)")
                 columns = [column[1] for column in cursor.fetchall()]
-                if 'type' not in columns:
+                if "type" not in columns:
                     cursor.execute("ALTER TABLE Recoltes_Ventes ADD COLUMN type TEXT DEFAULT 'recolte'")
 
                 conn.commit()
@@ -805,7 +808,7 @@ def RecolteVentePage():
             produits = [row[0] for row in cursor.fetchall()]
             conn.close()
 
-            # Simulation: Assure qu'il y a des options dans le ComboBox même si Produits est vide
+            # Simulation: Assure qu"il y a des options dans le ComboBox même si Produits est vide
             if not produits:
                 return ["0"]
             return produits
@@ -822,7 +825,7 @@ def RecolteVentePage():
                 # Insérer la récolte
                 cursor.execute("""
                     INSERT INTO Recoltes_Ventes (nom_produit, quantite, prix_unitaire, montant_total, date_recolte, type)
-                    VALUES (?, ?, ?, ?, ?, 'recolte')
+                    VALUES (?, ?, ?, ?, ?, "recolte")
                 """, (nom_produit, quantite, prix_unitaire, montant_total, date))
 
                 # Mettre à jour le stock
@@ -866,7 +869,7 @@ def RecolteVentePage():
                 # Insérer la vente (quantité en négatif pour tracking si besoin)
                 cursor.execute("""
                     INSERT INTO Recoltes_Ventes (id_recolte, nom_produit, quantite, prix_unitaire, montant_total, date_recolte, type)
-                    VALUES (NULL, ?, ?, ?, ?, ?, 'vente')
+                    VALUES (NULL, ?, ?, ?, ?, ?, "vente")
                 """, (nom_produit, -quantite, prix_unitaire, montant_total, date))  # Utilisation de NULL pour l'ID auto
 
                 conn.commit()
@@ -906,21 +909,20 @@ def RecolteVentePage():
                 cursor.execute("SELECT quantite FROM Stock WHERE nom_produit = ?", (nom_produit,))
                 result = cursor.fetchone()
                 if not result:
-                    messagebox.showwarning("Stock manquant",
-                                           "Impossible d'ajuster le stock car le produit n'est pas répertorié.")
+                    messagebox.showwarning("Stock manquant","Impossible d'ajuster le stock car le produit n'est pas répertorié.")
                     return False
 
                 current_stock = result[0]
 
                 # La quantité stockée est toujours positive.
-                # En Recoltes_Ventes, 'quantite' est positive pour récolte, négative pour vente.
+                # En Recoltes_Ventes, "quantite" est positive pour récolte, négative pour vente.
 
                 quantite_abs = abs(float(quantite))
 
-                if entry_type == 'vente':
+                if entry_type == "vente":
                     # Si on supprime une VENTE, le stock DOIT REMONTER.
                     new_stock = current_stock + quantite_abs
-                else:  # type == 'recolte'
+                else:  # type == "recolte"
                     # Si on supprime une RECOLTE, le stock DOIT BAISSER.
                     new_stock = current_stock - quantite_abs
                     if new_stock < 0:
@@ -950,7 +952,7 @@ def RecolteVentePage():
             cursor.execute("""
                 SELECT nom_produit, SUM(quantite)
                 FROM Recoltes_Ventes
-                WHERE type = 'recolte' AND quantite > 0
+                WHERE type = "recolte" AND quantite > 0
                 GROUP BY nom_produit
                 ORDER BY SUM(quantite) DESC
             """)
@@ -965,7 +967,7 @@ def RecolteVentePage():
             cursor.execute("""
                 SELECT nom_produit, SUM(montant_total)
                 FROM Recoltes_Ventes
-                WHERE type = 'vente'
+                WHERE type = "vente"
                 GROUP BY nom_produit
                 ORDER BY SUM(montant_total) DESC
                 LIMIT 5
@@ -993,7 +995,7 @@ def RecolteVentePage():
             """Calcule et retourne le total des ventes."""
             conn = sqlite3.connect(self.db_name)
             cursor = conn.cursor()
-            cursor.execute("SELECT SUM(montant_total) FROM Recoltes_Ventes WHERE type = 'vente'")
+            cursor.execute("SELECT SUM(montant_total) FROM Recoltes_Ventes WHERE type = 'vente' ")
             total = cursor.fetchone()[0]
             conn.close()
             return total if total else 0
@@ -1006,6 +1008,26 @@ def RecolteVentePage():
             total = cursor.fetchone()[0]
             conn.close()
             return total if total else 0
+
+        def get_total_depensess(self):
+            """Calcule et retourne le total des dépenses."""
+            conn = sqlite3.connect(self.db_name)
+            cursor = conn.cursor()
+            cursor.execute("SELECT SUM(prix) FROM Terrains")
+            totals = cursor.fetchone()[0]
+            conn.close()
+            return totals if totals else 0
+
+        def get_total_prix(self):
+            """Calcule et retourne le total des dépenses."""
+            conn = sqlite3.connect(self.db_name)
+            cursor = conn.cursor()
+            cursor.execute("SELECT SUM(total_prix) FROM Produits")
+            totals = cursor.fetchone()[0]
+            conn.close()
+            return totals if totals else 0
+
+
 
 
     # ====================================================================
@@ -1020,7 +1042,7 @@ def RecolteVentePage():
             self.parent = parent
             self.db = db
             self.back_to_recolte_vente_callback = back_to_recolte_vente_callback
-            self.page = tk.Frame(parent, bg='gray12', bd=7)
+            self.page = tk.Frame(parent, bg="gray12", bd=7)
             self.finance_canvas = None
             self.create_widgets()
 
@@ -1028,13 +1050,13 @@ def RecolteVentePage():
         def _create_chart_canvas(self, parent_frame, figsize=(3, 3)):
             """Initialise la figure Matplotlib avec un thème sombre et retourne le canvas, figure et axes."""
             fig, ax = plt.subplots(figsize=figsize)
-            DARK_BG = '#333333'
+            DARK_BG = "#333333"
             fig.patch.set_facecolor(DARK_BG)
-            ax.set_facecolor('#1F1F1F')
+            ax.set_facecolor("#1F1F1F")
 
             canvas = FigureCanvasTkAgg(fig, master=parent_frame)
             canvas_widget = canvas.get_tk_widget()
-            canvas_widget.pack(expand=True, fill='both')
+            canvas_widget.pack(expand=True, fill="both")
             return canvas, fig, ax
 
 # des calcule entre les Entry
@@ -1058,76 +1080,98 @@ def RecolteVentePage():
 
 
 
-            main_frame = tk.Frame(self.page, bg='gray12')
-            main_frame.pack(fill='both', expand=True, padx=70, pady=10)
+            main_frame = tk.Frame(self.page, bg="gray12")
+            main_frame.pack(fill="both", expand=True, padx=70, pady=10)
 
             back_btn = ctk.CTkButton(main_frame, text="Retour", command=self.back_to_recolte_vente_callback)
             back_btn.place(x=0, y=510)
 
             # Cadre pour les indicateurs financiers + Chart
-            indicators_frame = ctk.CTkFrame(main_frame, fg_color='gray20')
-            indicators_frame.pack( pady=3, padx=1,anchor='w')
+            indicators_frame = ctk.CTkFrame(main_frame, fg_color="gray20")
+            indicators_frame.pack( pady=3, padx=1,anchor="w")
 
-            ctk.CTkLabel(indicators_frame, text="Indicateurs Financiers (en $)", font=("Arial", 18, "bold"),
-                         text_color='white').pack(pady=5,ipadx=10 )
+            ctk.CTkLabel(indicators_frame, text="Indicateurs Financiers (en Fc)", font=("Arial", 18, "bold"),
+                         text_color="white").pack(pady=5,ipadx=10 )
 
 
 
-            self.total_ventes_label = ctk.CTkLabel(indicators_frame, text="Total Ventes: 0.00 $", font=("Arial", 16),
-                                                   text_color='white')
-            self.total_ventes_label.pack(anchor='w', pady=5, padx=10)
+            self.total_ventes_label = ctk.CTkLabel(indicators_frame, text="Total Ventes: 0.00 Fc", font=("Arial", 16),
+                                                   text_color="white")
+            self.total_ventes_label.pack(anchor="w", pady=5, padx=10)
 
-            self.total_depenses_label = ctk.CTkLabel(indicators_frame, text="Total Dépenses: 0.00 $",
+            self.total_depenses_label = ctk.CTkLabel(indicators_frame, text="Total Dépenses: 0.00 Fc",
                                                      font=("Arial", 16),
-                                                     text_color='white')
-            self.total_depenses_label.pack(anchor='w', pady=5, padx=10)
+                                                     text_color="white")
+            self.total_depenses_label.pack(anchor="w", pady=5, padx=10)
 
-            self.benefice_net_label = ctk.CTkLabel(indicators_frame, text="Bénéfice Net: 0.00 $",
+            self.benefice_net_label = ctk.CTkLabel(indicators_frame, text="Bénéfice Net: 0.00 Fc",
                                                    font=("Arial", 16, "bold"))
-            self.benefice_net_label.pack(anchor='w', pady=10, padx=10)
+            self.benefice_net_label.pack(anchor="w", pady=10, padx=10)
 
             # --- Ajout du Graphique Financier ---
-            self.finance_chart_frame = ctk.CTkFrame(indicators_frame, fg_color='gray30', height=200)
-            self.finance_chart_frame.pack(fill='x', padx=10, pady=10)
+            self.finance_chart_frame = ctk.CTkFrame(indicators_frame, fg_color="gray30", height=200)
+            self.finance_chart_frame.pack(fill="x", padx=10, pady=10)
             self.finance_canvas, self.finance_fig, self.finance_ax = self._create_chart_canvas(self.finance_chart_frame)
 
+            affiche_global_frame = ctk.CTkFrame(main_frame, fg_color="gray20", width=500, height=260)
+
+            self.montre=ctk.CTkLabel(affiche_global_frame, text="Enregistrer une Dépense", font=("Arial", 18, "bold"),text_color="#ab6787")
+            self.montre.place(x=0,y=2)
+
+            self.depa =ctk.CTkLabel(affiche_global_frame, text=" Dépense", font=("Arial", 18, "bold"),
+                         text_color="cyan")
+            self.depa.place(x=0,y=59)
+
+            self.produits = ctk.CTkLabel(affiche_global_frame, text=" Dépense", font=("Arial", 18, "bold"),
+                                         text_color="#005eee")
+            self.produits.place(x=0, y=130)
+
+            self.depas=ctk.CTkLabel(affiche_global_frame, text=" Dépense", font=("Arial", 18, "bold"),
+                         text_color="#bbbeee")
+            self.depas.place(x=0, y=170)
+
+
+
+            affiche_global_frame.place(x=750, y=10)
+
             # Cadre pour l'ajout de dépenses
-            depense_frame = ctk.CTkFrame(main_frame, fg_color='gray20',width=800,height=800)
+
+            depense_frame = ctk.CTkFrame(main_frame, fg_color="gray20",width=800,height=800)
             depense_frame.place(x=350, y=10)
-            #pack(fill='x', pady=10, padx=10,anchor='s')#pady=5, padx=10, ipady=20,ipadx=10)
+            #pack(fill="x", pady=10, padx=10,anchor="s")#pady=5, padx=10, ipady=20,ipadx=10)
 
             ctk.CTkLabel(depense_frame, text="Enregistrer une Dépense ", font=("Arial", 18, "bold"),
-                         text_color='yellow').pack(pady=5)
+                         text_color="yellow").pack(pady=5)
 
-            form_depense_frame = ctk.CTkFrame(depense_frame, fg_color='gray20')
+            form_depense_frame = ctk.CTkFrame(depense_frame, fg_color="gray20")
             form_depense_frame.pack()
 
-            ctk.CTkLabel(form_depense_frame, text="Justitifier vos depenses:", font=("Arial", 14), text_color='yellow').grid(row=0, column=0,
-                                                                                                           sticky='w',
+            ctk.CTkLabel(form_depense_frame, text="Justitifier vos depenses:", font=("Arial", 14), text_color="yellow").grid(row=0, column=0,
+                                                                                                           sticky="w",
                                                                                                            padx=5)
             self.libelle_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14))
             self.libelle_entry.grid(row=0, column=1, padx=5, pady=5)
 
-            ctk.CTkLabel(form_depense_frame, text="Montant Total (Fc):", font=("Arial", 14), text_color='white').grid(row=1,column=0,sticky='w',padx=5)
+            ctk.CTkLabel(form_depense_frame, text="Montant Total (Fc):", font=("Arial", 14), text_color="white").grid(row=1,column=0,sticky="w",padx=5)
             self.montant_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14),placeholder_text="Total est 0.0 fc",placeholder_text_color="green",state=NORMAL)
             self.montant_entry.grid(row=1, column=1, padx=5, pady=5)
             self.montant_entry.bind("<KeyRelease>", self.calculate_total_amount)
 
-            ctk.CTkLabel(form_depense_frame, text="PRIX unitaire", font=("Arial", 14), text_color='yellow').grid(row=2,column=0,sticky='w',padx=5)
+            ctk.CTkLabel(form_depense_frame, text="PRIX unitaire", font=("Arial", 14), text_color="yellow").grid(row=2,column=0,sticky="w",padx=5)
             self.prix_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14),placeholder_text="0")
             self.prix_entry.grid(row=2, column=1, padx=5, pady=5)
             self.prix_entry.bind("<KeyRelease>", self.calculate_total_amount)
 
-            ctk.CTkLabel(form_depense_frame, text="Quantitee", font=("Arial", 14), text_color='yellow').grid(row=3,column=0,sticky='w',padx=5)
+            ctk.CTkLabel(form_depense_frame, text="Quantitee", font=("Arial", 14), text_color="yellow").grid(row=3,column=0,sticky="w",padx=5)
             self.quantite_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14),placeholder_text="0")
             self.quantite_entry.grid(row=3, column=1, padx=5, pady=5)
             self.quantite_entry.bind("<KeyRelease>", self.calculate_total_amount)
 
-            ctk.CTkLabel(form_depense_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 14), text_color='yellow').grid(row=4,column=0,sticky='w',padx=5)
+            ctk.CTkLabel(form_depense_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 14), text_color="yellow").grid(row=4,column=0,sticky="w",padx=5)
             self.date_depense_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14))
             self.date_depense_entry.grid(row=4, column=1, padx=5, pady=5)
 
-            self.date_depense_entry.insert(0, datetime.now().strftime('%Y-%m-%d'))
+            self.date_depense_entry.insert(0, datetime.now().strftime("%Y-%m-%d"))
 
             self.add_depense_btn = ctk.CTkButton(depense_frame, text="Ajouter Dépense", command=self.add_depense_to_db,
                                                  fg_color="blue", state="disabled")
@@ -1143,6 +1187,7 @@ def RecolteVentePage():
             self.depence_tree.heading("prix", text="PRIX ou SOMME DEPENSEE")
             self.depence_tree.heading("qt", text="NOMBRES/Qt")
             self.depence_tree.heading("date",text="date direct")
+
             self.depence_tree.place(x=350,y=300,width=900,height=300)
 
             self.scrollbar_y = ttk.Scrollbar(self.depence_tree, orient="vertical", command=self.depence_tree.yview)
@@ -1187,13 +1232,26 @@ def RecolteVentePage():
             total_depenses = self.db.get_total_depenses()
             benefice_net = total_ventes - total_depenses
 
-            self.total_ventes_label.configure(text=f"Total Ventes: {total_ventes:.2f} $")
-            self.total_depenses_label.configure(text=f"Total Dépenses: {total_depenses:.2f} $")
+            prod = self.db.get_total_prix()
+
+            dep = self.db.get_total_depensess()
+            global_dep = dep + prod + total_depenses
+
+
+            self.total_ventes_label.configure(text=f"Total Ventes: {total_ventes:.2f} fc")
+            self.total_depenses_label.configure(text=f"Total Dépenses: {total_depenses:.2f} fc")
+
+            self.montre.configure(text=f"Total achat des Terrains: {dep:.2f} fc")
+            self.depa.configure(text=f"Total Dépenses: {total_depenses:.2f} fc")
+            self.produits.configure(text=f"Total Achat de semances: {prod:.2f} fc")
+            self.depas.configure(text=f"Total General sur Achat terrains,agriculture,\n semances et autres...: {global_dep:.2f} fc")
+
+
 
             if benefice_net >= 0:
-                self.benefice_net_label.configure(text=f"Bénéfice Net: {benefice_net:.2f} $", text_color='green')
+                self.benefice_net_label.configure(text=f"Bénéfice Net: {benefice_net:.2f} fc", text_color="green")
             else:
-                self.benefice_net_label.configure(text=f"Perte Nette: {abs(benefice_net):.2f} $", text_color='red')
+                self.benefice_net_label.configure(text=f"Perte Nette: {abs(benefice_net):.2f} fc", text_color="red")
 
             self.update_finance_chart(total_ventes, total_depenses, benefice_net)
 
@@ -1201,25 +1259,25 @@ def RecolteVentePage():
             """Met à jour le graphique financier (Tarte Bénéfice vs. Dépenses)."""
             self.finance_ax.clear()
 
-            labels = ['Bénéfice Net', 'Dépenses Totales']
-            # On affiche le Bénéfice Net (ou 0 s'il est négatif) et les Dépenses Totales
+            labels = ["Bénéfice Net", "Dépenses Totales"]
+            # On affiche le Bénéfice Net (ou 0 s"il est négatif) et les Dépenses Totales
             sizes = [max(0, benefice_net), total_depenses]
-            colors = ['green', 'red']
+            colors = ["green", "red"]
 
             if total_ventes > 0 and (benefice_net > 0 or total_depenses > 0):
                 # Calcul du ratio si bénéfice net est positif
                 if benefice_net >= 0:
-                    self.finance_ax.pie(sizes, labels=labels, autopct='%1.1f%%', startangle=90,
-                                        colors=colors, textprops={'color': "white"})
-                    self.finance_ax.set_title("Répartition du Revenu Brut", color='cyan', fontsize=10)
+                    self.finance_ax.pie(sizes, labels=labels, autopct="%1.1f%%", startangle=90,
+                                        colors=colors, textprops={"color": "white"})
+                    self.finance_ax.set_title("Répartition du Revenu Brut", color="cyan", fontsize=10)
                 else:
                     # Si perte, on affiche Ventes vs Dépenses totales
-                    self.finance_ax.pie([total_ventes, total_depenses], labels=['Ventes', 'Dépenses'], autopct='%1.1f%%',
+                    self.finance_ax.pie([total_ventes, total_depenses], labels=["Ventes", "Dépenses"], autopct="%1.1f%%",
                                         startangle=90,
-                                        colors=['gold', 'red'], textprops={'color': "white"})
-                    self.finance_ax.set_title("Ventes (vs Coûts)", color='cyan', fontsize=10)
+                                        colors=["gold", "red"], textprops={"color": "white"})
+                    self.finance_ax.set_title("Ventes (vs Coûts)", color="cyan", fontsize=10)
             else:
-                self.finance_ax.text(0, 0, "Pas de données financières.", ha='center', va='center', color='white')
+                self.finance_ax.text(0, 0, "Pas de données financières.", ha="center", va="center", color="white")
 
             self.finance_fig.tight_layout()
             self.finance_canvas.draw()
@@ -1246,7 +1304,7 @@ def RecolteVentePage():
                 return
 
             try:
-                datetime.strptime(date, '%Y-%m-%d')
+                datetime.strptime(date, "%Y-%m-%d")
             except ValueError:
                 messagebox.showerror("Erreur", "Format de date invalide. Utilisez AAAA-MM-JJ.")
                 return
@@ -1259,7 +1317,7 @@ def RecolteVentePage():
                 self.quantite_entry.delete(0, tk.END)
                 # Ne pas effacer la date, juste la réinitialiser au format du jour si besoin
                 self.date_depense_entry.delete(0, tk.END)
-                self.date_depense_entry.insert(0, datetime.now().strftime('%Y-%m-%d'))
+                self.date_depense_entry.insert(0, datetime.now().strftime("%Y-%m-%d"))
                 self.update_indicators()
                 self.check_montant_depense()
 
@@ -1281,7 +1339,7 @@ def RecolteVentePage():
             self.db = db
             self.forward_to_champs_callback = forward_to_champs_callback
             self.forward_to_dashboard_callback = forward_to_dashboard_callback
-            self.page = tk.Frame(parent, bg='gray12', bd=7)
+            self.page = tk.Frame(parent, bg="gray12", bd=7)
             self.recolte_canvas = None
             self.vente_canvas = None
             self.create_widgets()
@@ -1293,13 +1351,13 @@ def RecolteVentePage():
         def _create_chart_canvas(self, parent_frame, figsize=(6, 4)):
             """Initialise la figure Matplotlib avec un thème sombre et retourne le canvas, figure et axes."""
             fig, ax = plt.subplots(figsize=figsize)
-            DARK_BG = '#333333'
+            DARK_BG = "#333333"
             fig.patch.set_facecolor(DARK_BG)
-            ax.set_facecolor('#1F1F1F')
+            ax.set_facecolor("#1F1F1F")
 
             canvas = FigureCanvasTkAgg(fig, master=parent_frame)
             canvas_widget = canvas.get_tk_widget()
-            canvas_widget.pack(expand=True, fill='both')
+            canvas_widget.pack(expand=True, fill="both")
             return canvas, fig, ax
 
         def _create_history_treeview(self, parent_frame):
@@ -1318,7 +1376,7 @@ def RecolteVentePage():
                             bordercolor="#3E4042",
                             lightcolor="#3E4042",
                             darkcolor="#3E4042")
-            style.map('Treeview', background=[('selected', 'cyan')])
+            style.map("Treeview", background=[("selected", "cyan")])
 
             columns_widths = {"ID": 50, "Produit": 150, "Quantité": 100, "Prix Unitaire": 100, "Total": 100, "Date": 120}
 
@@ -1332,37 +1390,37 @@ def RecolteVentePage():
             """Crée le Treeview et le Chart spécifiques aux Récoltes dans l'onglet."""
 
             # 1. Treeview (Haut)
-            tree_frame = ctk.CTkFrame(parent_tab, fg_color='gray30')
-            tree_frame.pack(fill='x', padx=10, pady=(10, 5))
+            tree_frame = ctk.CTkFrame(parent_tab, fg_color="gray30")
+            tree_frame.pack(fill="x", padx=10, pady=(10, 5))
 
             self.recolte_tree = self._create_history_treeview(tree_frame)
-            self.recolte_tree.pack(fill='x', expand=False, padx=5, pady=5)
+            self.recolte_tree.pack(fill="x", expand=False, padx=5, pady=5)
 
             # 2. Chart (Bas)
-            chart_frame = ctk.CTkFrame(parent_tab, fg_color='#333333')
-            chart_frame.pack(fill='both', expand=True, padx=10, pady=(5, 10))
+            chart_frame = ctk.CTkFrame(parent_tab, fg_color="#333333")
+            chart_frame.pack(fill="both", expand=True, padx=10, pady=(5, 10))
 
             ctk.CTkLabel(chart_frame, text="Graphique Récoltes par Produit", font=("Arial", 14, "bold"),
-                         text_color='white').pack(pady=5)
+                         text_color="white").pack(pady=5)
             self.recolte_canvas, self.recolte_fig, self.recolte_ax = self._create_chart_canvas(chart_frame)
 
         def create_vente_view(self, parent_tab):
             """Crée le Treeview et le Chart spécifiques aux Ventes dans l'onglet."""
 
             # 1. Treeview (Haut)
-            tree_frame = ctk.CTkFrame(parent_tab, fg_color='gray30')
-            tree_frame.pack(fill='x', padx=10, pady=(10, 5))
+            tree_frame = ctk.CTkFrame(parent_tab, fg_color="gray30")
+            tree_frame.pack(fill="x", padx=10, pady=(10, 5))
 
             self.vente_tree = self._create_history_treeview(tree_frame)
-            self.vente_tree.pack(fill='x', expand=False, padx=5, pady=5)
-            self.vente_tree.tag_configure('vente', background='lightcoral', foreground='white')
+            self.vente_tree.pack(fill="x", expand=False, padx=5, pady=5)
+            self.vente_tree.tag_configure("vente", background="lightcoral", foreground="white")
 
             # 2. Chart (Bas)
-            chart_frame = ctk.CTkFrame(parent_tab, fg_color='#333333')
-            chart_frame.pack(fill='both', expand=True, padx=10, pady=(5, 10))
+            chart_frame = ctk.CTkFrame(parent_tab, fg_color="#333333")
+            chart_frame.pack(fill="both", expand=True, padx=10, pady=(5, 10))
 
             ctk.CTkLabel(chart_frame, text="Graphique Montant des Ventes (Top 5)", font=("Arial", 14, "bold"),
-                         text_color='white').pack(pady=5)
+                         text_color="white").pack(pady=5)
             self.vente_canvas, self.vente_fig, self.vente_ax = self._create_chart_canvas(chart_frame)
 
         # --- MÉTHODES DE CRÉATION DE WIDGETS ---
@@ -1370,66 +1428,66 @@ def RecolteVentePage():
             """Crée et positionne tous les widgets de la page."""
 
             titre = tk.Label(self.page, text="PAGE DE GESTION DES RÉCOLTES ET VENTES", font=("TIMES NEW ROMAN", 20),
-                             bg='gray12', fg='cyan')
+                             bg="gray12", fg="cyan")
             titre.pack(pady=10)
 
             dashboard_btn = ctk.CTkButton(self.page, text="Tableau de Bord", command=self.forward_to_dashboard_callback)
             dashboard_btn.place(x=10, y=10)
 
-            # Bouton factice 'X' pour la cohérence de l'interface
-            #live = tk.Button(self.page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13),
+            # Bouton factice "X" pour la cohérence de l'interface
+            #live = tk.Button(self.page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13),
                              #command=self.forward_to_champs_callback)
             #live.place(x=1319, y=0, width=40)
             #live.bind("<Enter>", lambda e: live.config(bg="red"))
             #live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-            main_frame = tk.Frame(self.page, bg='gray12')
-            main_frame.pack(expand=True, fill='both', padx=20, pady=10)
+            main_frame = tk.Frame(self.page, bg="gray12")
+            main_frame.pack(expand=True, fill="both", padx=20, pady=10)
 
             # --- Gauche : Formulaire et Stock ---
-            left_frame = tk.Frame(main_frame, bg='gray12')
-            left_frame.pack(side=tk.LEFT, fill='y', padx=(0, 20))
+            left_frame = tk.Frame(main_frame, bg="gray12")
+            left_frame.pack(side=tk.LEFT, fill="y", padx=(0, 20))
 
-            form_frame = tk.Frame(left_frame, bg='gray20', padx=20, pady=20)
+            form_frame = tk.Frame(left_frame, bg="gray20", padx=20, pady=20)
             form_frame.pack(pady=10)
 
-            tk.Label(form_frame, text="Nouvelle Opération", font=("Arial", 18, "bold"), bg='gray20', fg='white').grid(row=0,
+            tk.Label(form_frame, text="Nouvelle Opération", font=("Arial", 18, "bold"), bg="gray20", fg="white").grid(row=0,
                                                                                                                       columnspan=2,
                                                                                                                       pady=(
                                                                                                                           0,
                                                                                                                           10))
 
-            tk.Label(form_frame, text="Produit:", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0,
-                                                                                                    sticky='w')
+            tk.Label(form_frame, text="Produit:", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0,
+                                                                                                    sticky="w")
             self.produit_ent = ctk.CTkComboBox(form_frame, values=self.db.fetch_produits(), width=250, font=("Arial", 16))
             self.produit_ent.grid(row=1, column=1, padx=10, pady=5)
 
-            tk.Label(form_frame, text="Quantité (kg/unité):", font=("Arial", 16), bg='gray20', fg='white').grid(row=2,
+            tk.Label(form_frame, text="Quantité (kg/unité):", font=("Arial", 16), bg="gray20", fg="white").grid(row=2,
                                                                                                                 column=0,
-                                                                                                                sticky='w')
+                                                                                                                sticky="w")
             self.quantite_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
             self.quantite_ent.grid(row=2, column=1, padx=10, pady=5)
             self.quantite_ent.bind("<KeyRelease>", self.calculate_total_amount)
 
-            tk.Label(form_frame, text="Prix Unitaire ($):", font=("Arial", 16), bg='gray20', fg='white').grid(row=3,
+            tk.Label(form_frame, text="Prix Unitaire (Fc):", font=("Arial", 16), bg="gray20", fg="white").grid(row=3,
                                                                                                               column=0,
-                                                                                                              sticky='w')
+                                                                                                              sticky="w")
             self.prix_unitaire_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
             self.prix_unitaire_ent.grid(row=3, column=1, padx=10, pady=5)
             self.prix_unitaire_ent.bind("<KeyRelease>", self.calculate_total_amount)
 
-            self.montant_total_label = tk.Label(form_frame, text="Montant Total: 0.00 $", font=("Arial", 16), bg='gray20',
-                                                fg='white')
+            self.montant_total_label = tk.Label(form_frame, text="Montant Total: 0.00 Fc", font=("Arial", 16), bg="gray20",
+                                                fg="white")
             self.montant_total_label.grid(row=4, column=0, columnspan=2, pady=5)
 
-            tk.Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg='gray20', fg='white').grid(row=5,
+            tk.Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg="gray20", fg="white").grid(row=5,
                                                                                                               column=0,
-                                                                                                              sticky='w')
+                                                                                                              sticky="w")
             self.date_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
             self.date_ent.grid(row=5, column=1, padx=10, pady=5)
-            self.date_ent.insert(0, datetime.now().strftime('%Y-%m-%d'))
+            self.date_ent.insert(0, datetime.now().strftime("%Y-%m-%d"))
 
-            button_frame = tk.Frame(form_frame, bg='gray20')
+            button_frame = tk.Frame(form_frame, bg="gray20")
             button_frame.grid(row=6, columnspan=2, pady=10)
 
             add_recolte_btn = ctk.CTkButton(button_frame, text="Enregistrer Récolte", command=self.add_recolte,
@@ -1439,9 +1497,9 @@ def RecolteVentePage():
             add_vente_btn = ctk.CTkButton(button_frame, text="Enregistrer Vente", command=self.add_vente, fg_color="red")
             add_vente_btn.pack(side=tk.LEFT, padx=5)
 
-            stock_display_frame = tk.Frame(left_frame, bg='gray20', padx=10, pady=10)
-            stock_display_frame.pack(pady=10, fill='both', expand=True)
-            tk.Label(stock_display_frame, text="Stock Actuel", font=("Arial", 18, "bold"), bg='gray20', fg='white').pack(
+            stock_display_frame = tk.Frame(left_frame, bg="gray20", padx=10, pady=10)
+            stock_display_frame.pack(pady=10, fill="both", expand=True)
+            tk.Label(stock_display_frame, text="Stock Actuel", font=("Arial", 18, "bold"), bg="gray20", fg="white").pack(
                 pady=(0, 10))
 
             self.stock_tree = ttk.Treeview(stock_display_frame, columns=("Produit", "Quantité"), show="headings")
@@ -1449,14 +1507,14 @@ def RecolteVentePage():
             self.stock_tree.heading("Quantité", text="Quantité (kg/unité)")
             self.stock_tree.column("Produit", width=150, stretch=tk.NO)
             self.stock_tree.column("Quantité", width=150, stretch=tk.NO)
-            self.stock_tree.pack(expand=True, fill='both')
+            self.stock_tree.pack(expand=True, fill="both")
 
             # --- Droite : TabView pour Historiques et Graphiques Séparés ---
-            right_frame = tk.Frame(main_frame, bg='gray12')
-            right_frame.pack(side=tk.RIGHT, fill='both', expand=True)
+            right_frame = tk.Frame(main_frame, bg="gray12")
+            right_frame.pack(side=tk.RIGHT, fill="both", expand=True)
 
             self.history_tabview = ctk.CTkTabview(right_frame, fg_color="gray20", segmented_button_selected_color="cyan")
-            self.history_tabview.pack(fill='both', expand=True, padx=10, pady=10)
+            self.history_tabview.pack(fill="both", expand=True, padx=10, pady=10)
 
             # Création des vues spécifiques
             self.create_recolte_view(self.history_tabview.add("Historique des Récoltes"))
@@ -1479,21 +1537,21 @@ def RecolteVentePage():
             data = self.db.get_recolte_quantities_by_product()
 
             if not data:
-                self.recolte_ax.text(0.5, 0.5, "Aucune donnée de récolte.", ha='center', va='center', color='white',
+                self.recolte_ax.text(0.5, 0.5, "Aucune donnée de récolte.", ha="center", va="center", color="white",
                                      transform=self.recolte_ax.transAxes)
-                self.recolte_ax.set_title("Quantité Totale Récoltée", color='cyan', fontsize=12)
-                self.recolte_ax.axis('off')
+                self.recolte_ax.set_title("Quantité Totale Récoltée", color="cyan", fontsize=12)
+                self.recolte_ax.axis("off")
             else:
                 produits = [d[0] for d in data]
                 quantites = [d[1] for d in data]
 
-                self.recolte_ax.bar(produits, quantites, color='green')
-                self.recolte_ax.set_title("Quantité Totale Récoltée", color='cyan', fontsize=12)
-                self.recolte_ax.set_ylabel('Quantité (kg/unité)', color='white')
-                self.recolte_ax.tick_params(axis='x', rotation=45, colors='white')
-                self.recolte_ax.tick_params(axis='y', colors='white')
-                self.recolte_ax.grid(axis='y', linestyle='--', alpha=0.5, color='gray')
-                self.recolte_ax.set_facecolor('#1F1F1F')  # Réapplique le fond sombre
+                self.recolte_ax.bar(produits, quantites, color="green")
+                self.recolte_ax.set_title("Quantité Totale Récoltée", color="cyan", fontsize=12)
+                self.recolte_ax.set_ylabel("Quantité (kg/unité)", color="white")
+                self.recolte_ax.tick_params(axis="x", rotation=45, colors="white")
+                self.recolte_ax.tick_params(axis="y", colors="white")
+                self.recolte_ax.grid(axis="y", linestyle="--", alpha=0.5, color="gray")
+                self.recolte_ax.set_facecolor("#1F1F1F")  # Réapplique le fond sombre
 
             self.recolte_fig.tight_layout()
             self.recolte_canvas.draw()
@@ -1506,18 +1564,18 @@ def RecolteVentePage():
             data = self.db.get_vente_amounts_by_product()
 
             if not data:
-                self.vente_ax.text(0.5, 0.5, "Aucune donnée de vente.", ha='center', va='center', color='white',
+                self.vente_ax.text(0.5, 0.5, "Aucune donnée de vente.", ha="center", va="center", color="white",
                                    transform=self.vente_ax.transAxes)
-                self.vente_ax.set_title("Proportion des Ventes par Produit ($)", color='cyan', fontsize=12)
-                self.vente_ax.axis('off')
+                self.vente_ax.set_title("Proportion des Ventes par Produit (Fc)", color="cyan", fontsize=12)
+                self.vente_ax.axis("off")
             else:
                 produits = [d[0] for d in data]
                 montants = [d[1] for d in data]
 
-                self.vente_ax.pie(montants, labels=produits, autopct='%1.1f%%', startangle=90,
-                                  colors=plt.cm.RdYlBu(range(len(produits))), textprops={'color': "white"})
-                self.vente_ax.set_title("Proportion des Ventes par Produit (Top 5 en $)", color='cyan', fontsize=12)
-                self.vente_ax.axis('equal')
+                self.vente_ax.pie(montants, labels=produits, autopct="%1.1f%%", startangle=90,
+                                  colors=plt.cm.RdYlBu(range(len(produits))), textprops={"color": "white"})
+                self.vente_ax.set_title("Proportion des Ventes par Produit (Top 5 en Fc)", color="cyan", fontsize=12)
+                self.vente_ax.axis("equal")
 
             self.vente_fig.tight_layout()
             self.vente_canvas.draw()
@@ -1527,7 +1585,7 @@ def RecolteVentePage():
             self.update_recolte_chart()
             self.update_vente_chart()
 
-        # --- MÉTHODES D'AFFICHAGE ET DE LOGIQUE ---
+        # --- MÉTHODES D"AFFICHAGE ET DE LOGIQUE ---
         def display_all_data(self):
             self.display_recoltes()
             self.display_ventes()
@@ -1541,7 +1599,7 @@ def RecolteVentePage():
             recoltes_ventes = self.db.get_all_recoltes_ventes()
             for row in recoltes_ventes:
                 # row: (id_recolte, nom_produit, quantite, prix_unitaire, montant_total, date_recolte, type)
-                if row[6] == 'recolte':
+                if row[6] == "recolte":
                     # Afficher la quantité en positif pour la récolte
                     values = list(row[:6])
                     values[2] = abs(values[2])
@@ -1553,11 +1611,11 @@ def RecolteVentePage():
 
             recoltes_ventes = self.db.get_all_recoltes_ventes()
             for row in recoltes_ventes:
-                if row[6] == 'vente':
-                    # Afficher la quantité en positif pour la vente (c'est la quantité VENDUE)
+                if row[6] == "vente":
+                    # Afficher la quantité en positif pour la vente (c"est la quantité VENDUE)
                     values = list(row[:6])
                     values[2] = abs(values[2])
-                    self.vente_tree.insert("", tk.END, values=tuple(values), tags=('vente',))
+                    self.vente_tree.insert("", tk.END, values=tuple(values), tags=("vente",))
 
         def display_stocks(self):
             for item in self.stock_tree.get_children():
@@ -1572,9 +1630,9 @@ def RecolteVentePage():
                 quantite = float(self.quantite_ent.get())
                 prix = float(self.prix_unitaire_ent.get())
                 montant_total = quantite * prix
-                self.montant_total_label.configure(text=f"Montant Total: {montant_total:.2f} $")
+                self.montant_total_label.configure(text=f"Montant Total: {montant_total:.2f} Fc")
             except ValueError:
-                self.montant_total_label.configure(text="Montant Total: 0.00 $")
+                self.montant_total_label.configure(text="Montant Total: 0.00 Fc")
 
         def validate_inputs(self):
             nom_produit = self.produit_ent.get()
@@ -1598,7 +1656,7 @@ def RecolteVentePage():
                 return None, None, None, None, None
 
             try:
-                datetime.strptime(date, '%Y-%m-%d')
+                datetime.strptime(date, "%Y-%m-%d")
             except ValueError:
                 messagebox.showerror("Erreur", "Format de date invalide. Utilisez AAAA-MM-JJ.")
                 return None, None, None, None, None
@@ -1642,7 +1700,7 @@ def RecolteVentePage():
                 messagebox.showwarning("Avertissement", "Veuillez sélectionner une entrée à supprimer.")
                 return
 
-            item_values = active_tree.item(selected_item, 'values')
+            item_values = active_tree.item(selected_item, "values")
             entry_id = item_values[0]
             nom_produit = item_values[1]
             quantite = float(item_values[2])  # Quantité affichée est positive
@@ -1655,7 +1713,7 @@ def RecolteVentePage():
                     self.forward_to_dashboard_callback(update_only=True)  # Met à jour le tableau de bord
 
         def sort_column(self, tree, col, reverse):
-            l = [(tree.set(k, col), k) for k in tree.get_children('')]
+            l = [(tree.set(k, col), k) for k in tree.get_children("")]
             try:
                 # Tente de trier numériquement
                 l.sort(key=lambda t: float(t[0]), reverse=reverse)
@@ -1663,15 +1721,15 @@ def RecolteVentePage():
                 # Sinon, trie par chaîne de caractères
                 l.sort(key=lambda t: t[0], reverse=reverse)
             for index, (val, k) in enumerate(l):
-                tree.move(k, '', index)
+                tree.move(k, "", index)
             tree.heading(col, command=lambda: self.sort_column(tree, col, not reverse))
 
         def clear_form(self):
             self.quantite_ent.delete(0, tk.END)
             self.prix_unitaire_ent.delete(0, tk.END)
-            self.montant_total_label.configure(text="Montant Total: 0.00 $")
+            self.montant_total_label.configure(text="Montant Total: 0.00 Fc")
             self.date_ent.delete(0, tk.END)
-            self.date_ent.insert(0, datetime.now().strftime('%Y-%m-%d'))
+            self.date_ent.insert(0, datetime.now().strftime("%Y-%m-%d"))
 
         def place(self, **kwargs):
             self.page.place(**kwargs)
@@ -1723,15 +1781,15 @@ def RecolteVentePage():
             self.dashboard_page.update_indicators()
 
         def go_to_champs_placeholder(self):
-            """Fonction factice pour le bouton 'X' (fermeture/retour à la page précédente)."""
-            messagebox.showinfo("Navigation", "Action 'Retour aux Champs' (fermer l'onglet) simulée.")
+            """Fonction factice pour le bouton "X" (fermeture/retour à la page précédente)."""
+            messagebox.showinfo("Navigation", "Action 'Retour aux Champs'(fermer l'onglet) simulée.")
             # Revenir à la page de récolte/vente comme action par défaut
             self.go_to_recolte_vente()
 
         # ====================================================================
 
 
-    # POINT D'ENTRÉE PRINCIPAL
+    # POINT D"ENTRÉE PRINCIPAL
     # ====================================================================
 
     if __name__ == "__main__":
@@ -1774,9 +1832,9 @@ def page_liste_travailleurs():
         conn.commit()
         conn.close()
         messagebox.showinfo("Succès", "Travailleur enregistré avec succès.")
-        nom_ent.delete(0, 'end')
-        prenom_ent.delete(0, 'end')
-        poste_ent.delete(0, 'end')
+        nom_ent.delete(0, "end")
+        prenom_ent.delete(0, "end")
+        poste_ent.delete(0, "end")
         display_workers()
 
     def display_workers():
@@ -1794,50 +1852,50 @@ def page_liste_travailleurs():
 
     create_workers_table()
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
+    page = tk.Frame(champs, bg="gray12", bd=7)
     titre = Label(page, text="PAGE DE GESTION DES TRAVAILLEURS", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.pack(pady=10)
 
     my_label = SmallGifLabel(page, gif_path, petite_taille, text="")
     my_label.place(x=90, y=-40, width=400, height=300)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-    form_frame = tk.Frame(page, bg='gray20', padx=20, pady=20)
+    form_frame = tk.Frame(page, bg="gray20", padx=20, pady=20)
     form_frame.pack(pady=20)
 
-    Label(form_frame, text="Nom:", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=0, sticky='w')
+    Label(form_frame, text="Nom:", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=0, sticky="w")
     nom_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     nom_ent.grid(row=0, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Prénom:", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0, sticky='w')
+    Label(form_frame, text="Prénom:", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0, sticky="w")
     prenom_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     prenom_ent.grid(row=1, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Poste:", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=0, sticky='w')
+    Label(form_frame, text="Poste:", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=0, sticky="w")
     poste_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     poste_ent.grid(row=2, column=1, padx=10, pady=5)
 
     add_btn = ctk.CTkButton(form_frame, text="Ajouter Travailleur", command=add_worker)
     add_btn.grid(row=3, columnspan=2, pady=10)
 
-    workers_frame = tk.Frame(page, bg='gray20', padx=10, pady=10)
-    workers_frame.pack(expand=True, fill='both', padx=20)
+    workers_frame = tk.Frame(page, bg="gray20", padx=10, pady=10)
+    workers_frame.pack(expand=True, fill="both", padx=20)
 
     workers_tree = ttk.Treeview(workers_frame, columns=("ID", "Nom", "Prénom", "Poste"), show="headings")
     workers_tree.heading("ID", text="ID")
     workers_tree.heading("Nom", text="Nom")
     workers_tree.heading("Prénom", text="Prénom")
     workers_tree.heading("Poste", text="Poste")
-    workers_tree.pack(expand=True, fill='both')
+    workers_tree.pack(expand=True, fill="both")
     workers_frame.place(x=0, y=300, width=1350, height=700)
 
     scrollbar = ttk.Scrollbar(workers_tree, orient="vertical", command=workers_tree.yview)
-    scrollbar.pack(side=tk.RIGHT, fill='y')
+    scrollbar.pack(side=tk.RIGHT, fill="y")
     workers_tree.configure(yscrollcommand=scrollbar.set)
 
     display_workers()
@@ -1870,10 +1928,10 @@ def page_acheteurs_produits():
         conn.close()
 
         messagebox.showinfo("Succès", "Acheteur enregistré avec succès.")
-        nom_ent.delete(0, 'end')
-        prenom_ent.delete(0, 'end')
-        contact_ent.delete(0, 'end')
-        adresse_ent.delete(0, 'end')
+        nom_ent.delete(0, "end")
+        prenom_ent.delete(0, "end")
+        contact_ent.delete(0, "end")
+        adresse_ent.delete(0, "end")
         display_acheteurs()
 
     def display_acheteurs():
@@ -1889,40 +1947,40 @@ def page_acheteurs_produits():
         for acheteur in acheteurs:
             acheteurs_tree.insert("", tk.END, values=acheteur)
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
+    page = tk.Frame(champs, bg="gray12", bd=7)
     titre = Label(page, text="PAGE DE GESTION DES ACHETEURS DE PRODUITS", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.pack(pady=10)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-    form_frame = tk.Frame(page, bg='gray20', padx=20, pady=20)
+    form_frame = tk.Frame(page, bg="gray20", padx=20, pady=20)
     form_frame.pack(pady=20)
 
-    Label(form_frame, text="Nom:", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=0, sticky='w')
+    Label(form_frame, text="Nom:", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=0, sticky="w")
     nom_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     nom_ent.grid(row=0, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Prénom:", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0, sticky='w')
+    Label(form_frame, text="Prénom:", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0, sticky="w")
     prenom_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     prenom_ent.grid(row=1, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Contact:", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=0, sticky='w')
+    Label(form_frame, text="Contact:", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=0, sticky="w")
     contact_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     contact_ent.grid(row=2, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Adresse:", font=("Arial", 16), bg='gray20', fg='white').grid(row=3, column=0, sticky='w')
+    Label(form_frame, text="Adresse:", font=("Arial", 16), bg="gray20", fg="white").grid(row=3, column=0, sticky="w")
     adresse_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     adresse_ent.grid(row=3, column=1, padx=10, pady=5)
 
     add_btn = ctk.CTkButton(form_frame, text="Ajouter Acheteur", command=add_acheteur)
     add_btn.grid(row=4, columnspan=2, pady=10)
 
-    acheteurs_frame = tk.Frame(page, bg='gray20', padx=10, pady=10)
-    # acheteurs_frame.pack(expand=True, fill='both', padx=20)
+    acheteurs_frame = tk.Frame(page, bg="gray20", padx=10, pady=10)
+    # acheteurs_frame.pack(expand=True, fill="both", padx=20)
     acheteurs_frame.place(x=0, y=400, width=1350, height=700)
 
     acheteurs_tree = ttk.Treeview(acheteurs_frame, columns=("ID", "Nom", "Prénom", "Contact", "Adresse"),
@@ -1932,59 +1990,21 @@ def page_acheteurs_produits():
     acheteurs_tree.heading("Prénom", text="Prénom")
     acheteurs_tree.heading("Contact", text="Contact")
     acheteurs_tree.heading("Adresse", text="Adresse")
-    acheteurs_tree.pack(expand=True, fill='both')
+    acheteurs_tree.pack(expand=True, fill="both")
 
     scrollbar = ttk.Scrollbar(acheteurs_tree, orient="vertical", command=acheteurs_tree.yview)
-    scrollbar.pack(side=tk.RIGHT, fill='y')
+    scrollbar.pack(side=tk.RIGHT, fill="y")
     acheteurs_tree.configure(yscrollcommand=scrollbar.set)
 
     display_acheteurs()
 
     page.place(x=0, y=0, width=2000, height=900)
 
-
-
-#import tkinter as tk
-#from tkinter import messagebox, Label, ttk
-#import customtkinter as ctk
-#import sqlite3
-#from datetime import datetime # Assurez-vous d'importer datetime si vous en avez besoin (c'est le cas dans page_gestion_ventes)
-#
-## Simuler 'champs' si ce n'est pas défini (nécessaire pour que le code soit exécutable seul pour la correction)
-## Remplacez ceci par votre objet 'champs' réel dans votre code complet.
-#try:
-#    champs
-#except NameError:
-#    champs = tk.Tk()
-#    champs.withdraw() # Cacher la fenêtre temporaire
-#
-#import tkinter as tk
-#from tkinter import ttk, messagebox
-## Assurez-vous d'importer Label si vous l'utilisez
-#from tkinter import Label
-#import customtkinter as ctk
-#import sqlite3
-#import re  # Nécessaire pour les expressions régulières de validation
-
-
-# NOTE: J'ai besoin de la variable 'champs' pour que votre code s'exécute,
-# je la simule ici pour l'intégrer au code complet.
-# Remplacez cette ligne par la façon dont 'champs' est défini dans votre application principale.
-# Exemple: champs = ctk.CTk()
-
-import tkinter as tk
-from tkinter import ttk, messagebox
-from tkinter import Label
-import customtkinter as ctk
-import sqlite3
-import re
-
-
-# Assurez-vous d'avoir défini la variable 'champs' dans votre application principale
+# Assurez-vous d"avoir défini la variable "champs" dans votre application principale
 # def page_terrains_enregistrements(champs):
 
 def page_terrains_enregistrements():
-    # Définition des variables de contrôle pour les champs d'entrée
+    # Définition des variables de contrôle pour les champs d"entrée
     nom_var = tk.StringVar()
     superficie_var = tk.StringVar()
     unite_var = tk.StringVar(value="Hectare (ha)")
@@ -2003,11 +2023,11 @@ def page_terrains_enregistrements():
     # ------------------ Fonctions de Validation (inutilisées pour ces champs) ------------------
     def is_valid_float(value):
         """Vérifie si la valeur est un nombre flottant valide (chiffres et un point décimal)."""
-        return re.fullmatch(r"^\d+(\.\d+)?$", value) is not None
+        return re.fullmatch(r"^\d+(\.\d+)?Fc", value) is not None
 
     def is_valid_contact(value):
         """Vérifie si la valeur du contact est un numéro de téléphone valide."""
-        return re.fullmatch(r"^[0-9\s()\-+]+$", value) is not None
+        return re.fullmatch(r"^[0-9\s()\-+]+Fc", value) is not None
 
     # ------------------ Fonctions de Base ------------------
 
@@ -2064,7 +2084,7 @@ def page_terrains_enregistrements():
             # Tente de convertir la chaîne de prix en float, en ignorant les entrées non numériques
             try:
                 # IMPORTANT : Remplacez la virgule par le point pour la conversion (standard float)
-                numeric_price = float(price_str.replace(',', '.'))
+                numeric_price = float(price_str.replace(",", "."))
                 total += numeric_price
             except ValueError:
                 # Ignore les enregistrements qui ne sont pas des nombres (ceux avec des lettres ou autres symboles)
@@ -2126,7 +2146,7 @@ def page_terrains_enregistrements():
             messagebox.showwarning("Avertissement", "Veuillez sélectionner un terrain à supprimer.")
             return
 
-        terrain_id = terrains_tree.item(selected_item)['values'][0]
+        terrain_id = terrains_tree.item(selected_item)["values"][0]
 
         confirmation = messagebox.askyesno("Confirmer la suppression",
                                            f"Êtes-vous sûr de vouloir supprimer ce terrain (ID: {terrain_id}) ?")
@@ -2167,7 +2187,7 @@ def page_terrains_enregistrements():
 
     def execute_update_terrain():
         if selected_terrain_id is None:
-            messagebox.showwarning("Avertissement", "Veuillez d'abord sélectionner un terrain dans le tableau.")
+            messagebox.showwarning("Avertissement", "Veuillez dabord sélectionner un terrain dans le tableau.")
             return
 
         # Récupérer les valeurs actuelles des champs
@@ -2210,27 +2230,27 @@ def page_terrains_enregistrements():
             messagebox.showinfo("Succès", "Terrain modifié avec succès.")
             calculate_total_price()  # Mise à jour du total
 
-    # S'assurer que la table existe
+    # S"assurer que la table existe
     create_terrains_table()
 
     # ------------------ Éléments de l'interface (Tkinter/CustomTkinter) ------------------
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
+    page = tk.Frame(champs, bg="gray12", bd=7)
     titre = Label(page, text="PAGE D'ENREGISTREMENT ET DE GESTION DES TERRAINS", font=("TIMES NEW ROMAN", 18),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.place(x=290, y=0, height=40, width=700)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-    form_frame = tk.Frame(page, bg='gray20', padx=20, pady=20)
+    form_frame = tk.Frame(page, bg="gray20", padx=20, pady=20)
     form_frame.place(x=500, y=50, height=400, width=700)
 
     # ------------------ Rubrique de total des prix (DÉPLACÉE SUR LA PAGE) ------------------
     total_label = Label(page, textvariable=total_prix_var,
-                        font=("Arial", 18, "bold"), bg='gray12', fg='yellow')
+                        font=("Arial", 18, "bold"), bg="gray12", fg="yellow")
     # Positionnement sur la page (exemple: en haut à gauche)
     total_label.place(x=50, y=100)
     # -----------------------------------------------------------------------------------
@@ -2238,64 +2258,64 @@ def page_terrains_enregistrements():
     # ------------------ Champs du formulaire ------------------
 
     # Nom du terrain
-    Label(form_frame, text="Nom du terrain:", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=0,
-                                                                                                sticky='w')
+    Label(form_frame, text="Nom du terrain:", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=0,
+                                                                                                sticky="w")
     nom_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=nom_var)
     nom_ent.grid(row=0, column=1, padx=10, pady=5)
 
     # Superficie
-    Label(form_frame, text="Superficie:", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0, sticky='w')
+    Label(form_frame, text="Superficie:", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0, sticky="w")
     superficie_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=superficie_var)
     superficie_ent.grid(row=1, column=1, padx=10, pady=5)
 
     # Unité de mesure
-    Label(form_frame, text="Unité de mesure:", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=0,
-                                                                                                 sticky='w')
+    Label(form_frame, text="Unité de mesure:", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=0,
+                                                                                                 sticky="w")
     unite_options = ["Hectare (ha)", "Acre (ac)", "Mètre carré (m²)"]
     unite_ent = ctk.CTkComboBox(form_frame, values=unite_options, width=250, font=("Arial", 16), variable=unite_var)
     unite_ent.set("Hectare (ha)")
     unite_ent.grid(row=2, column=1, padx=10, pady=5)
 
     # Localisation
-    Label(form_frame, text="Localisation:", font=("Arial", 16), bg='gray20', fg='white').grid(row=3, column=0,
-                                                                                              sticky='w')
+    Label(form_frame, text="Localisation:", font=("Arial", 16), bg="gray20", fg="white").grid(row=3, column=0,
+                                                                                              sticky="w")
     localisation_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=localisation_var)
     localisation_ent.grid(row=3, column=1, padx=10, pady=5)
 
     # Vendeur
-    Label(form_frame, text="Vendeur:", font=("Arial", 16), bg='gray20', fg='white').grid(row=4, column=0, sticky='w')
+    Label(form_frame, text="Vendeur:", font=("Arial", 16), bg="gray20", fg="white").grid(row=4, column=0, sticky="w")
     vendeur_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=vendeur_var)
     vendeur_ent.grid(row=4, column=1, padx=10, pady=5)
 
-    # Prix d'achat du terrain
-    Label(form_frame, text="Prix d'achat du terrain:", font=("Arial", 16), bg='gray20', fg='white').grid(row=5,
+    # Prix d"achat du terrain
+    Label(form_frame, text="Prix d'achat du terrain:", font=("Arial", 16), bg="gray20", fg="white").grid(row=5,
                                                                                                          column=0,
-                                                                                                         sticky='w')
+                                                                                                         sticky="w")
     prixt_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=prix_var)
     prixt_ent.grid(row=5, column=1, padx=10, pady=5)
 
     # Contact vendeur
-    Label(form_frame, text="contact_vendeur:", font=("Arial", 16), bg='gray20', fg='white').grid(row=6, column=0,
-                                                                                                 sticky='w')
+    Label(form_frame, text="contact_vendeur:", font=("Arial", 16), bg="gray20", fg="white").grid(row=6, column=0,
+                                                                                                 sticky="w")
     contactv_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=contact_var)
     contactv_ent.grid(row=6, column=1, padx=10, pady=5)
 
     # Témoin
-    Label(form_frame, text="temoin:", font=("Arial", 16), bg='gray20', fg='white').grid(row=7, column=0, sticky='w')
+    Label(form_frame, text="temoin:", font=("Arial", 16), bg="gray20", fg="white").grid(row=7, column=0, sticky="w")
     temoin_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16), textvariable=temoin_var)
     temoin_ent.grid(row=7, column=1, padx=10, pady=5)
 
-    # ------------------ Boutons d'action ------------------
+    # ------------------ Boutons d"action ------------------
 
     add_btn = ctk.CTkButton(form_frame, text="Ajouter Terrain", command=add_terrain)
-    add_btn.grid(row=2, columnspan=1, column=2, padx=10, pady=10, sticky='w')
+    add_btn.grid(row=2, columnspan=1, column=2, padx=10, pady=10, sticky="w")
 
     update_btn = ctk.CTkButton(form_frame, text="Modifier Terrain", command=execute_update_terrain)
-    update_btn.grid(row=3, columnspan=1, column=2, padx=10, pady=10, sticky='w')
+    update_btn.grid(row=3, columnspan=1, column=2, padx=10, pady=10, sticky="w")
 
     # ------------------ Affichage du tableau (Treeview avec Scrollbars) ------------------
 
-    terrains_frame = tk.Frame(page, bg='gray20', padx=10, pady=10)
+    terrains_frame = tk.Frame(page, bg="gray20", padx=10, pady=10)
     terrains_frame.place(x=0, y=500, width=1350, height=350)
 
     terrains_tree = ttk.Treeview(terrains_frame,
@@ -2313,15 +2333,15 @@ def page_terrains_enregistrements():
     terrains_tree.heading("temoin", text="TEMOINS")
 
     # Ajustement de la largeur des colonnes
-    terrains_tree.column("ID", width=50, anchor='center')
-    terrains_tree.column("Nom", width=150, anchor='w')
-    terrains_tree.column("Superficie", width=100, anchor='center')
-    terrains_tree.column("Unité", width=100, anchor='center')
-    terrains_tree.column("Localisation", width=150, anchor='w')
-    terrains_tree.column("vend", width=150, anchor='w')
-    terrains_tree.column("prix", width=150, anchor='center')
-    terrains_tree.column("contact", width=150, anchor='center')
-    terrains_tree.column("temoin", width=150, anchor='w')
+    terrains_tree.column("ID", width=50, anchor="center")
+    terrains_tree.column("Nom", width=150, anchor="w")
+    terrains_tree.column("Superficie", width=100, anchor="center")
+    terrains_tree.column("Unité", width=100, anchor="center")
+    terrains_tree.column("Localisation", width=150, anchor="w")
+    terrains_tree.column("vend", width=150, anchor="w")
+    terrains_tree.column("prix", width=150, anchor="center")
+    terrains_tree.column("contact", width=150, anchor="center")
+    terrains_tree.column("temoin", width=150, anchor="w")
 
     terrains_tree.place(x=0, y=0, width=1330, height=300)
     terrains_tree.bind("<ButtonRelease-1>", select_terrain)
@@ -2338,11 +2358,11 @@ def page_terrains_enregistrements():
 
     # Boutons de rafraîchissement et suppression
     refresh_btn = ctk.CTkButton(form_frame, text="Actualiser", command=display_terrains, height=40, width=210)
-    refresh_btn.grid(row=8, column=0, pady=10, sticky='w')
+    refresh_btn.grid(row=8, column=0, pady=10, sticky="w")
 
     delete_btn = ctk.CTkButton(form_frame, text="Supprimer le terrain sélectionné", command=delete_terrain, height=40,
                                width=210)
-    delete_btn.grid(row=8, column=1, pady=10, sticky='w')
+    delete_btn.grid(row=8, column=1, pady=10, sticky="w")
 
     display_terrains()  # Affichage initial et calcul du total
 
@@ -2372,11 +2392,11 @@ def page_logistique():
         conn.close()
         messagebox.showinfo("Succès", "Intrant ajouté avec succès.")
         display_intrants()
-        nom_intrant_ent.delete(0, 'end')
-        quantite_intrant_ent.delete(0, 'end')
-        unite_intrant_ent.delete(0, 'end')
-        date_achat_ent.delete(0, 'end')
-        fournisseur_ent.delete(0, 'end')
+        nom_intrant_ent.delete(0, "end")
+        quantite_intrant_ent.delete(0, "end")
+        unite_intrant_ent.delete(0, "end")
+        date_achat_ent.delete(0, "end")
+        fournisseur_ent.delete(0, "end")
 
     def display_intrants():
         for item in intrants_tree.get_children():
@@ -2391,64 +2411,63 @@ def page_logistique():
         for intrant in intrants:
             intrants_tree.insert("", tk.END, values=intrant)
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
-    titre = Label(page, text="PAGE DE GESTION LOGISTIQUE (INTRANTS)", font=("TIMES NEW ROMAN", 20), bg='gray12',
-                  fg='cyan')
+    page = tk.Frame(champs, bg="gray12", bd=7)
+    titre = Label(page, text="PAGE DE GESTION LOGISTIQUE (INTRANTS)", font=("TIMES NEW ROMAN", 20), bg="gray12",
+                  fg="cyan")
     titre.pack(pady=10)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-    add_frame = tk.LabelFrame(page, text="Ajouter un Intrant", bg='gray20', fg='white', padx=10, pady=10)
+    add_frame = tk.LabelFrame(page, text="Ajouter un Intrant", bg="gray20", fg="white", padx=10, pady=10)
     add_frame.pack(pady=10)
 
-    Label(add_frame, text="Nom Intrant:", font=("Arial", 12), bg='gray20', fg='white').grid(row=0, column=0, sticky='w',
+    Label(add_frame, text="Nom Intrant:", font=("Arial", 12), bg="gray20", fg="white").grid(row=0, column=0, sticky="w",
                                                                                             padx=5, pady=2)
     nom_intrant_ent = ctk.CTkEntry(add_frame, width=200, font=("Arial", 12))
     nom_intrant_ent.grid(row=0, column=1, padx=5, pady=2)
 
-    Label(add_frame, text="Quantité:", font=("Arial", 12), bg='gray20', fg='white').grid(row=1, column=0, sticky='w',
+    Label(add_frame, text="Quantité:", font=("Arial", 12), bg="gray20", fg="white").grid(row=1, column=0, sticky="w",
                                                                                          padx=5, pady=2)
     quantite_intrant_ent = ctk.CTkEntry(add_frame, width=200, font=("Arial", 12))
     quantite_intrant_ent.grid(row=1, column=1, padx=5, pady=2)
 
-    Label(add_frame, text="Unité:", font=("Arial", 12), bg='gray20', fg='white').grid(row=2, column=0, sticky='w',
+    Label(add_frame, text="Unité:", font=("Arial", 12), bg="gray20", fg="white").grid(row=2, column=0, sticky="w",
                                                                                       padx=5, pady=2)
     unite_intrant_ent = ctk.CTkEntry(add_frame, width=200, font=("Arial", 12))
     unite_intrant_ent.grid(row=2, column=1, padx=5, pady=2)
 
-    Label(add_frame, text="Date Achat (YYYY-MM-DD):", font=("Arial", 12), bg='gray20', fg='white').grid(row=3, column=0,
-                                                                                                        sticky='w',
+    Label(add_frame, text="Date Achat (YYYY-MM-DD):", font=("Arial", 12), bg="gray20", fg="white").grid(row=3, column=0,
+                                                                                                        sticky="w",
                                                                                                         padx=5, pady=2)
     date_achat_ent = ctk.CTkEntry(add_frame, width=200, font=("Arial", 12))
     date_achat_ent.grid(row=3, column=1, padx=5, pady=2)
 
-    Label(add_frame, text="Fournisseur:", font=("Arial", 12), bg='gray20', fg='white').grid(row=4, column=0, sticky='w',
+    Label(add_frame, text="Fournisseur:", font=("Arial", 12), bg="gray20", fg="white").grid(row=4, column=0, sticky="w",
                                                                                             padx=5, pady=2)
     fournisseur_ent = ctk.CTkEntry(add_frame, width=200, font=("Arial", 12))
     fournisseur_ent.grid(row=4, column=1, padx=5, pady=2)
 
     ctk.CTkButton(add_frame, text="Ajouter Intrant", command=add_intrant).grid(row=5, columnspan=2, pady=10)
 
-    display_frame = tk.LabelFrame(page, text="Liste des Intrants", bg='gray20', fg='white', padx=10, pady=10)
-    display_frame.pack(fill='both', expand=True, padx=20, pady=10)
+    display_frame = tk.LabelFrame(page, text="Liste des Intrants", bg="gray20", fg="white", padx=10, pady=10)
+    display_frame.pack(fill="both", expand=True, padx=20, pady=10)
 
-    intrants_tree = ttk.Treeview(display_frame,
-                                 columns=("ID", "Nom", "Quantité", "Unité", "Date d'Achat", "Fournisseur"),
-                                 show="headings")
+    intrants_tree = ttk.Treeview(display_frame,columns=("ID", "Nom", "Quantité", "Unité", "Date d'Achat", "Fournisseur"),
+show="headings")
     intrants_tree.heading("ID", text="ID")
     intrants_tree.heading("Nom", text="Nom Intrant")
     intrants_tree.heading("Quantité", text="Quantité")
     intrants_tree.heading("Unité", text="Unité")
     intrants_tree.heading("Date d'Achat", text="Date d'Achat")
     intrants_tree.heading("Fournisseur", text="Fournisseur")
-    # intrants_tree.pack(side=tk.LEFT, fill='both', expand=True)
+    # intrants_tree.pack(side=tk.LEFT, fill="both", expand=True)
     intrants_tree.place(x=-10, y=0, width=1300, height=300)
 
     scrollbar = ttk.Scrollbar(display_frame, orient="vertical", command=intrants_tree.yview)
-    scrollbar.pack(side=tk.RIGHT, fill='y')
+    scrollbar.pack(side=tk.RIGHT, fill="y")
     intrants_tree.configure(yscrollcommand=scrollbar.set)
 
     display_intrants()
@@ -2512,11 +2531,11 @@ def page_gestion_ventes():
                 (produit_vendu, acheteur_vendu, quantite, prix,prix_par_kg_vendu, date_vente))
             conn.commit()
             messagebox.showinfo("Succès", "Vente enregistrée avec succès. Le stock a été mis à jour.")
-            quantite_ventes_ent.delete(0, 'end')
-            #prix_total_ent.delete(0, 'end')
+            quantite_ventes_ent.delete(0, "end")
+            #prix_total_ent.delete(0, "end")
         else:
             messagebox.showerror("Erreur de Stock",
-                                 f"Stock insuffisant pour le produit '{produit_vendu}'. Stock actuel: {stock_actuel[0] if stock_actuel else 0}.")
+                                 f"Stock insuffisant pour le produit {produit_vendu}. Stock actuel: {stock_actuel[0] if stock_actuel else 0}.")
 
         conn.close()
         display_ventes()
@@ -2545,48 +2564,48 @@ def page_gestion_ventes():
         if total is None:
             total = 0.0
 
-        total_sales_label.configure(text=f"Total des ventes cumulées : {total:.2f} $")
+        total_sales_label.configure(text=f"Total des ventes cumulées : {total:.2f} Fc")
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
+    page = tk.Frame(champs, bg="gray12", bd=7)
     titre = Label(page, text="PAGE DE GESTION DES VENTES", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.pack(pady=10)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
-    # Formulaire d'enregistrement de vente
-    form_frame = tk.Frame(page, bg='gray20', padx=20, pady=20)
+    # Formulaire d"enregistrement de vente
+    form_frame = tk.Frame(page, bg="gray20", padx=20, pady=20)
     form_frame.pack(pady=20,ipadx=200)
 
-    Label(form_frame, text="Produit vendu:", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=0,
-                                                                                               sticky='w')
+    Label(form_frame, text="Produit vendu:", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=0,
+                                                                                               sticky="w")
     produit_ventes_ent = ctk.CTkComboBox(form_frame, values=fetch_produits(), width=250, font=("Arial", 16))
     produit_ventes_ent.grid(row=0, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Acheteur:", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0, sticky='w')
+    Label(form_frame, text="Acheteur:", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0, sticky="w")
     acheteur_ventes_ent = ctk.CTkComboBox(form_frame, values=fetch_acheteurs(), width=250, font=("Arial", 16))
     acheteur_ventes_ent.grid(row=1, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Quantité:", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=0, sticky='w')
+    Label(form_frame, text="Quantité:", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=0, sticky="w")
     quantite_ventes_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     quantite_ventes_ent.grid(row=2, column=1, padx=10, pady=5)
 
-    Label_prix=Label(form_frame, text="Prix Total (Fc):", font=("Arial", 16), bg='gray20', fg='white').grid(row=3, column=0,
-                                                                                                sticky='w')
+    Label_prix=Label(form_frame, text="Prix Total (Fc):", font=("Arial", 16), bg="gray20", fg="white").grid(row=3, column=0,
+                                                                                                sticky="w")
     prix_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     prix_ent.grid(row=3, column=1, padx=10, pady=5)
 
-    Label(form_frame, text="Prix Par Kg (fc):", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=2,
-                                                                                                sticky='w')
+    Label(form_frame, text="Prix Par Kg (fc):", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=2,
+                                                                                                sticky="w")
     prix_total_ent = ctk.CTkComboBox(form_frame, width=250, font=("Arial", 16))
     prix_total_ent.grid(row=0, column=3, padx=10, pady=5)
 
 
-    Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg='gray20', fg='white').grid(row=4, column=0,
-                                                                                                   sticky='w')
+    Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg="gray20", fg="white").grid(row=4, column=0,
+                                                                                                   sticky="w")
     date_ventes_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
     date_ventes_ent.grid(row=4, column=1, padx=10, pady=5)
     date_ventes_ent.insert(0, datetime.now().strftime("%Y-%m-%d"))
@@ -2595,8 +2614,8 @@ def page_gestion_ventes():
     add_btn.grid(row=5, columnspan=2, pady=10)
 
     # Affichage des ventes et de la sommation
-    display_frame = tk.Frame(page, bg='gray20', padx=10, pady=10)
-    display_frame.pack(expand=True, fill='both', padx=20, pady=10)
+    display_frame = tk.Frame(page, bg="gray20", padx=10, pady=10)
+    display_frame.pack(expand=True, fill="both", padx=20, pady=10)
 
     ventes_tree = ttk.Treeview(display_frame, columns=("ID", "Produit", "Acheteur", "Quantité", "Prix Total", "Date"),
                                show="headings")
@@ -2604,17 +2623,17 @@ def page_gestion_ventes():
     ventes_tree.heading("Produit", text="Produit Vendu")
     ventes_tree.heading("Acheteur", text="Acheteur")
     ventes_tree.heading("Quantité", text="Quantité")
-    ventes_tree.heading("Prix Total", text="Prix Total ($)")
+    ventes_tree.heading("Prix Total", text="Prix Total (Fc)")
     ventes_tree.heading("Date", text="Date")
-    ventes_tree.pack(expand=True, fill='both')
+    ventes_tree.pack(expand=True, fill="both")
 
     scrollbar = ttk.Scrollbar(display_frame, orient="vertical", command=ventes_tree.yview)
-    # scrollbar.pack(side=tk.RIGHT, fill='y')
+    # scrollbar.pack(side=tk.RIGHT, fill="y")
     scrollbar.place(x=1270, y=0, width=20, height=270)
     ventes_tree.configure(yscrollcommand=scrollbar.set)
 
-    total_sales_label = Label(page, text="Total des ventes cumulées : 0.00 $", font=("Arial", 20), bg='gray12',
-                              fg='yellow')
+    total_sales_label = Label(page, text="Total des ventes cumulées : 0.00 Fc", font=("Arial", 20), bg="gray12",
+                              fg="yellow")
     total_sales_label.place(x=0, y=0, height=40, width=710)
 
     display_ventes()
@@ -2660,141 +2679,141 @@ def page_gestion_ventes():
 #    def check_inpoot_validation():
 #
 #        if tolat_hectare_ent.get() == "":
-#            tolat_hectare_ent.configure(border_color='red')
+#            tolat_hectare_ent.configure(border_color="red")
 #            tolat_hectare_ent.focus()
 #            #messagebox.showerror("Erreur", "Veuillez choisir un Nom de Produit.")
 #            message_box(message="Erreur, \nLe Champs Nom est Vide")
 #        elif tolat_hectare_ent_aexploiter_ent.get() == "":
-#            tolat_hectare_ent_aexploiter_ent.configure(border_color='red')
+#            tolat_hectare_ent_aexploiter_ent.configure(border_color="red")
 #            tolat_hectare_ent_aexploiter_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
-#        elif Ph_du_secteur_ent.get()== '':
-#            Ph_du_secteur_ent.configure(border_color='red')
+#        elif Ph_du_secteur_ent.get()== "":
+#            Ph_du_secteur_ent.configure(border_color="red")
 #            Ph_du_secteur_ent.focus()
 #            #messagebox.showerror("Erreur", "Veuillez remplir le nom de fournisseur.")
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif Produit_aexoloiter_ent.get() == "":
-#            Produit_aexoloiter_ent.configure(border_color='red')
+#            Produit_aexoloiter_ent.configure(border_color="red")
 #            Produit_aexoloiter_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
-#        elif Nombre_heta_ent.get()=='':
-#            Nombre_heta_ent.configure(border_color='red')
+#        elif Nombre_heta_ent.get()=="":
+#            Nombre_heta_ent.configure(border_color="red")
 #            Nombre_heta_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif Nombre_Kg_ent.get()=="":
-#            Nombre_Kg_ent.configure(border_color='red')
+#            Nombre_Kg_ent.configure(border_color="red")
 #            Nombre_Kg_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif nombre_mesur_amgree_heta_ent.get()=="":
-#            nombre_mesur_amgree_heta_ent.configure(border_color='red')
+#            nombre_mesur_amgree_heta_ent.configure(border_color="red")
 #            nombre_mesur_amgree_heta_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif recolt_envisager_ent.get()=="":
-#            recolt_envisager_ent.configure(border_color='red')
+#            recolt_envisager_ent.configure(border_color="red")
 #            recolt_envisager_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif recolt_reel_ent.get()=="":
-#            recolt_reel_ent.configure(border_color='red')
+#            recolt_reel_ent.configure(border_color="red")
 #            recolt_reel_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif depenxe_effectuer_ent.get() =="":
-#            depenxe_effectuer_ent.configure(border_color='red')
+#            depenxe_effectuer_ent.configure(border_color="red")
 #            depenxe_effectuer_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif detail_sur_depence_ent.get("0.0","end").strip() =="":
-#            detail_sur_depence_ent.configure(border_color='red')
+#            detail_sur_depence_ent.configure(border_color="red")
 #            detail_sur_depence_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        elif date_ent.get()=="":
-#            date_ent.configure(border_color='red')
+#            date_ent.configure(border_color="red")
 #            date_ent.focus()
 #            message_box(message="Erreur, \nLe Champs Fournisseur est Vide")
 #        else:
 #            add_data_emplacemet(Total_Hectares = tolat_hectare_ent.get(),TotalHectares_a_Exploiter = tolat_hectare_ent_aexploiter_ent.get(),PH_du_Secteur = Ph_du_secteur_ent.get(),Produits_a_Exploiter = Produit_aexoloiter_ent.get(),Surface = Nombre_heta_ent.get(),
 #                            Kg_de_semance_hectare = Nombre_Kg_ent.get(),N_mesure_d_angree = nombre_mesur_amgree_heta_ent.get(),RECOLTE_ENVISAGEE = recolt_envisager_ent.get(),RECOLTEREEL = recolt_reel_ent.get() ,
 #                            Depences_effectuer = depenxe_effectuer_ent.get(),Detail_sur_les_Depences = detail_sur_depence_ent.get("0.0","end").strip(),Date=date_ent.get())
-#        message_box(message='Les Donnees Enregistrer Avec succee')
+#        message_box(message="Les Donnees Enregistrer Avec succee")
 #
 #    #def coulleur1(event):
 #       # live.config(bg="red")
 #
 #    #def couleur2(event):
-#       # live.config(bg='gray12')
-#    emplacement_fm=tk.Frame(champs,bg='gray12')
+#       # live.config(bg="gray12")
+#    emplacement_fm=tk.Frame(champs,bg="gray12")
 #
 #    LISTE= ["Hectare (ha)", "Acre (ac)", "Mètre carré (m²)"]
 #
 #    titre = Label(emplacement_fm, text="TABLEAU EMPLACEMT (INVESTISSEMEMT & DEPENCES)", font=("TIMES NEW ROMAN", 20),
-#                  bg='gray12', fg='cyan')
+#                  bg="gray12", fg="cyan")
 #    titre.pack(pady=10)
 #
-#    live = tk.Button(emplacement_fm, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+#    live = tk.Button(emplacement_fm, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
 #    live.place(x=1319, y=0, width=40)
 #    live.bind("<Enter>", lambda e: live.config(bg="red"))
 #    live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 #
-#    # Formulaire d'enregistrement de vente
-#    form_frame = tk.Frame(emplacement_fm, bg='gray20', padx=20, pady=20)
+#    # Formulaire d"enregistrement de vente
+#    form_frame = tk.Frame(emplacement_fm, bg="gray20", padx=20, pady=20)
 #    #form_frame.pack(pady=20)
 #    form_frame.place(x=10,y=90,width=1360, height=600)
 #
-#    Label(form_frame, text="Total Hectares:", font=("Arial", 16), bg='gray20', fg='white').grid(row=0, column=0,
-#                                                                                               sticky='w')
+#    Label(form_frame, text="Total Hectares:", font=("Arial", 16), bg="gray20", fg="white").grid(row=0, column=0,
+#                                                                                               sticky="w")
 #    tolat_hectare_ent = ctk.CTkComboBox(form_frame, width=250, font=("Arial", 16))
 #    tolat_hectare_ent.grid(row=0, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text="Total Hectares a Exploiter :", font=("Arial", 16), bg='gray20', fg='white').grid(row=1, column=0, sticky='w')
+#    Label(form_frame, text="Total Hectares a Exploiter :", font=("Arial", 16), bg="gray20", fg="white").grid(row=1, column=0, sticky="w")
 #    tolat_hectare_ent_aexploiter_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    tolat_hectare_ent_aexploiter_ent.grid(row=1, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text="PH du Secteur:", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=0, sticky='w')
+#    Label(form_frame, text="PH du Secteur:", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=0, sticky="w")
 #    Ph_du_secteur_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    Ph_du_secteur_ent.grid(row=2, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text="Produits a Exploiter :", font=("Arial", 16), bg='gray20', fg='white').grid(row=3, column=0,
-#                                                                                                sticky='w')
+#    Label(form_frame, text="Produits a Exploiter :", font=("Arial", 16), bg="gray20", fg="white").grid(row=3, column=0,
+#                                                                                                sticky="w")
 #    Produit_aexoloiter_ent = ctk.CTkComboBox(form_frame, width=250, font=("Arial", 16),values=fetch_produits())
 #    Produit_aexoloiter_ent.grid(row=3, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text=" Surface ", font=("Arial", 16), bg='gray20', fg='white').grid(row=2, column=2,
-#                                                                                                       sticky='w')
+#    Label(form_frame, text=" Surface ", font=("Arial", 16), bg="gray20", fg="white").grid(row=2, column=2,
+#                                                                                                       sticky="w")
 #    Nombre_heta_ent = ctk.CTkComboBox(form_frame, width=150, font=("Arial", 16),values=LISTE)
 #    Nombre_heta_ent.grid(row=3, column=2, padx=10, pady=5)
 #
-#    Label(form_frame, text="Kg de semance/hectare", font=("Arial", 16), bg='gray20', fg='gray40').grid(row=2, column=3,
-#                                                                                                  sticky='w')
+#    Label(form_frame, text="Kg de semance/hectare", font=("Arial", 16), bg="gray20", fg="gray40").grid(row=2, column=3,
+#                                                                                                  sticky="w")
 #    Nombre_Kg_ent = ctk.CTkEntry(form_frame, width=150, font=("Arial", 16))
 #    Nombre_Kg_ent.grid(row=3, column=3, padx=10, pady=5)
 #
-#    Label(form_frame, text="N* mesure d'angree", font=("Arial", 16), bg='gray20', fg='cyan').grid(row=2, column=4,
-#                                                                                                       sticky='nw')
+#    Label(form_frame, text="N* mesure d"angree", font=("Arial", 16), bg="gray20", fg="cyan").grid(row=2, column=4,
+#                                                                                                       sticky="nw")
 #    nombre_mesur_amgree_heta_ent = ctk.CTkEntry(form_frame, width=150, font=("Arial", 16))
 #    nombre_mesur_amgree_heta_ent.grid(row=3, column=4, padx=10, pady=5)
 #
-#    Label(form_frame, text="RECOLTE ENVISAGEE :", font=("Arial", 16), bg='gray20', fg='white').grid(row=4, column=0,
-#                                                                                                       sticky='w')
+#    Label(form_frame, text="RECOLTE ENVISAGEE :", font=("Arial", 16), bg="gray20", fg="white").grid(row=4, column=0,
+#                                                                                                       sticky="w")
 #    recolt_envisager_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    recolt_envisager_ent.grid(row=4, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text="RECOLTE REEL :", font=("Arial", 16), bg='gray20', fg='white').grid(row=4, column=2,
-#                                                                                                    sticky='w')
+#    Label(form_frame, text="RECOLTE REEL :", font=("Arial", 16), bg="gray20", fg="white").grid(row=4, column=2,
+#                                                                                                    sticky="w")
 #    recolt_reel_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    recolt_reel_ent.grid(row=4, column=3, padx=10, pady=5)
 #
-#    Label(form_frame, text="Depences effectuer", font=("Arial", 16), bg='gray20', fg='white').grid(row=5, column=0,
-#                                                                                               sticky='w')
+#    Label(form_frame, text="Depences effectuer", font=("Arial", 16), bg="gray20", fg="white").grid(row=5, column=0,
+#                                                                                               sticky="w")
 #    depenxe_effectuer_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    depenxe_effectuer_ent.grid(row=5, column=1, padx=10, pady=5)
 #
-#    Label(form_frame, text="Detail sur les Depences ", font=("Arial", 16), bg='gray20', fg='white').grid(row=9, column=0,
-#                                                                                                   sticky='w')
+#    Label(form_frame, text="Detail sur les Depences ", font=("Arial", 16), bg="gray20", fg="white").grid(row=9, column=0,
+#                                                                                                   sticky="w")
 #    detail_sur_depence_ent = ctk.CTkTextbox(form_frame, width=350, height=260,font=("Arial", 16))
 #    detail_sur_depence_ent.grid(row=10, column=0, padx=10, pady=0)
 #
 #
 #
-#    Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg='gray20', fg='white').grid(row=7, column=2,
-#                                                                                                   sticky='w')
+#    Label(form_frame, text="Date (AAAA-MM-JJ):", font=("Arial", 16), bg="gray20", fg="white").grid(row=7, column=2,
+#                                                                                                   sticky="w")
 #    date_ent = ctk.CTkEntry(form_frame, width=250, font=("Arial", 16))
 #    date_ent.grid(row=7, column=3, padx=10, pady=5)
 #    date_ent.insert(0, datetime.now().strftime("%Y-%m-%d"))
@@ -2804,21 +2823,21 @@ def page_gestion_ventes():
 #
 #
 ##        elif check_if_id_allready_exist(id_produit_a_verifier=id_p):
-##            id_de_produit_ent.configure(border_color='red')
+##            id_de_produit_ent.configure(border_color="red")
 ##            id_de_produit_ent.focus()
 ##            message_box(message=f"Erreur,l'ID {id_p} existe déjà. \nVeuillez utiliser un autre ID.")
 ##            #messagebox.showerror("Erreur", f"Le produit avec \n l'ID {id_p} existe déjà. \nVeuillez utiliser \nun autre ID.")
 ##        elif check_if_name_allready_exist(nom_produit_a_verifier=nom_p):
-##            nom_produit_ent.configure(border_color='red')
+##            nom_produit_ent.configure(border_color="red")
 ##            nom_produit_ent.focus()
-##            #messagebox.showerror("Erreur", f"Le produit \n'{nom_p}' est déjà enregistré. ")
+##            #messagebox.showerror("Erreur", f"Le produit \n"{nom_p}" est déjà enregistré. ")
 ##            message_box(message=f"Erreur,le nom {nom_p} existe déjà. \nVeuillez utiliser un autre Nom")
 ##        else:
 ##            add_data(nom_produit=nom_p,
 ##                     id_produit=id_p,
 ##                     fournisseur=fournisseur_p)
-##            message_box(message=f'Felicitation,{nom_p} a été enregistré \navec succès !')
-##            nom_produit_ent.set('Choisissez une culture')
+##            message_box(message=f"Felicitation,{nom_p} a été enregistré \navec succès !")
+##            nom_produit_ent.set("Choisissez une culture")
 ##            id_de_produit_ent.configure(state=ctk.NORMAL)
 ##            id_de_produit_ent.delete(0, ctk.END)
 ##            fournisseur_produit_ent.delete(0, ctk.END)
@@ -2837,11 +2856,11 @@ def page_gestion_ventes():
 #
 ## Remarque : Les fonctions `donnnees_emplacement`, `champs`, `delete_terrain`
 ## et `display_terrains` ne sont pas définies dans le code ci-dessous.
-## Ce code suppose qu'elles existent dans le reste de votre application.
+## Ce code suppose qu"elles existent dans le reste de votre application.
 #
 #def donnnees_emplacement(champs):
 #    """
-#    Fonction principale pour l'interface utilisateur des données d'emplacement.
+#    Fonction principale pour l'interface utilisateur des données d"emplacement.
 #    Modifiée pour une meilleure génération de PDF.
 #    """
 #
@@ -2863,8 +2882,8 @@ def page_gestion_ventes():
 #        Sauvegarde les données du treeview dans un fichier PDF en demandant
 #        à l'utilisateur un emplacement de sauvegarde.
 #        """
-#        headers = [emplacement_tree.heading(col)['text'] for col in emplacement_tree['columns']]
-#        data = [list(emplacement_tree.item(item)['values']) for item in emplacement_tree.get_children()]
+#        headers = [emplacement_tree.heading(col)["text"] for col in emplacement_tree["columns"]]
+#        data = [list(emplacement_tree.item(item)["values"]) for item in emplacement_tree.get_children()]
 #
 #        if not data:
 #            messagebox.showerror(title="Erreur", message="Le tableau est vide, rien à exporter.")
@@ -2881,10 +2900,10 @@ def page_gestion_ventes():
 #        if not output_filename:
 #            return
 #
-#        # Création d'un style de paragraphe pour les en-têtes.
-#        header_style = ParagraphStyle('HeaderStyle', alignment=1, fontSize=7, fontName='Helvetica-Bold')
+#        # Création d"un style de paragraphe pour les en-têtes.
+#        header_style = ParagraphStyle("HeaderStyle", alignment=1, fontSize=7, fontName="Helvetica-Bold")
 #
-#        # Conversion des en-têtes en objets Paragraph pour qu'ils s'enroulent.
+#        # Conversion des en-têtes en objets Paragraph pour qu"ils s"enroulent.
 #        wrapped_headers = [Paragraph(h, header_style) for h in headers]
 #
 #        table_data = [wrapped_headers] + data
@@ -2895,16 +2914,16 @@ def page_gestion_ventes():
 #
 #            # Définir le style du tableau
 #            style = TableStyle([
-#                ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
-#                ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
-#                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-#                ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-#                ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-#                ('FONTSIZE', (0, 0), (-1, -1), 8),
-#                ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-#                ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-#                ('GRID', (0, 0), (-1, -1), 1, colors.black),
-#                ('WORDWRAP', (0, 0), (-1, -1), 1),
+#                ("BACKGROUND", (0, 0), (-1, 0), colors.grey),
+#                ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+#                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+#                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+#                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+#                ("FONTSIZE", (0, 0), (-1, -1), 8),
+#                ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+#                ("BACKGROUND", (0, 1), (-1, -1), colors.beige),
+#                ("GRID", (0, 0), (-1, -1), 1, colors.black),
+#                ("WORDWRAP", (0, 0), (-1, -1), 1),
 #            ])
 #
 #            # Définir les largeurs de colonne de manière proportionnelle.
@@ -2915,9 +2934,9 @@ def page_gestion_ventes():
 #                0.15,  # "Produits a Exploiter "
 #                0.06,  # "Surface"
 #                0.09,  # "Kg de semance/hectare"
-#                0.09,  # "N* mesure d'angree"
+#                0.09,  # "N* mesure d"angree"
 #                0.10,  # "RECOLTE ENVISAGEE"
-#                0.10,  # "RECOLTE REEL"
+#                0.10,  # "RECOLTE REEl'
 #                0.15,  # "Depences effectuer"
 #                0.25,  # "Detail sur les Depences "
 #                0.08,  # "Date (AAAA-MM-JJ)"
@@ -2928,43 +2947,43 @@ def page_gestion_ventes():
 #            doc_width = landscape(letter)[0] - 2 * doc.leftMargin
 #            col_widths = [width / total_proportional_width * doc_width for width in proportional_widths]
 #
-#            # Utilisation de LongTable pour gérer les tableaux qui peuvent s'étendre sur plusieurs pages
+#            # Utilisation de LongTable pour gérer les tableaux qui peuvent s"étendre sur plusieurs pages
 #            t = LongTable(table_data, colWidths=col_widths)
 #            t.setStyle(style)
 #            doc.build([t])
 #
-#            messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans '{output_filename}'")
+#            messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans "{output_filename}"")
 #
 #        except Exception as e:
 #            messagebox.showerror(title="Erreur", message=f"Une erreur est survenue lors de l'exportation: {e}")
 #
-#    emplacement_fm = tk.Frame(champs, bg='gray12')
+#    emplacement_fm = tk.Frame(champs, bg="gray12")
 #    titre = Label(emplacement_fm, text="DONNEES EMPLACEMT (INVESTISSEMEMT & DEPENCES)", font=("TIMES NEW ROMAN", 20),
-#                  bg='gray12', fg='cyan')
+#                  bg="gray12", fg="cyan")
 #    titre.pack(pady=10, ipadx=300)
 #
-#    live = tk.Button(emplacement_fm, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13),
+#    live = tk.Button(emplacement_fm, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13),
 #                     command=forwaard_to_champs)
 #    live.place(x=1319, y=0, width=40)
 #    live.bind("<Enter>", lambda e: live.config(bg="red"))
 #    live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 #
-#    refresh_btn = ctk.CTkButton(emplacement_fm, text="Actualiser", command='display_terrains', height=40)
+#    refresh_btn = ctk.CTkButton(emplacement_fm, text="Actualiser", command="display_terrains", height=40)
 #    refresh_btn.place(x=1215, y=100)
 #
-#    delete_btn = ctk.CTkButton(emplacement_fm, text="Supprimer le donnee", command='delete_terrain', height=40)
+#    delete_btn = ctk.CTkButton(emplacement_fm, text="Supprimer le donnee", command="delete_terrain", height=40)
 #    delete_btn.place(x=1215, y=200)
 #
 #    pdf_button = ctk.CTkButton(emplacement_fm, text="Exporter en PDF", command=save_to_pdf)
 #    pdf_button.place(x=1215, y=500)
 #
-#    display_frame = tk.Frame(emplacement_fm, bg='gray20', padx=10, pady=10)
+#    display_frame = tk.Frame(emplacement_fm, bg="gray20", padx=10, pady=10)
 #    display_frame.place(x=0, y=90, width=1210, height=700)
 #
 #    emplacement_tree = ttk.Treeview(display_frame,
 #                                    columns=("Total Hectares", "Total Hectares a Exploiter ", "PH du Secteur",
 #                                             "Produits a Exploiter ", "Surface", "Kg de semance/hectare",
-#                                             "N* mesure d'angree", "RECOLTE ENVISAGEE", "RECOLTE REEL",
+#                                             "N* mesure d"angree", "RECOLTE ENVISAGEE", "RECOLTE REEl',
 #                                             "Depences effectuer", "Detail sur les Depences ", "Date (AAAA-MM-JJ)"),
 #                                    show="headings")
 #
@@ -2977,14 +2996,14 @@ def page_gestion_ventes():
 #    emplacement_tree.heading("Produits a Exploiter ", text="Produits cultiver ")
 #    emplacement_tree.heading("Surface", text="Surface")
 #    emplacement_tree.heading("Kg de semance/hectare", text="semance kg/hectare")
-#    emplacement_tree.heading("N* mesure d'angree", text="qt d'angree")
+#    emplacement_tree.heading("N* mesure d"angree", text="qt d"angree")
 #    emplacement_tree.heading("RECOLTE ENVISAGEE", text="RECOLTE ENVISAGEE")
-#    emplacement_tree.heading("RECOLTE REEL", text="RECOLTE REEL")
+#    emplacement_tree.heading("RECOLTE REEl', text="RECOLTE REEl')
 #    emplacement_tree.heading("Depences effectuer", text="Depences")
 #    emplacement_tree.heading("Detail sur les Depences ", text="Detail Depences ")
 #    emplacement_tree.heading("Date (AAAA-MM-JJ)", text="Date (AAAA-MM-JJ)")
 #
-#    emplacement_tree.pack(expand=True, fill='both')
+#    emplacement_tree.pack(expand=True, fill="both")
 #    scrollbar = ttk.Scrollbar(display_frame, orient="horizontal", command=emplacement_tree.xview)
 #    scrollbar.place(x=0, y=580, width=1200, height=23)
 #    emplacement_tree.configure(xscrollcommand=scrollbar.set)
@@ -3011,8 +3030,8 @@ def page_gestion_ventes():
 #
 #    def save_to_pdf():
 #        """Sauvegarde les données du treeview dans un fichier PDF."""
-#        headers = [emplacement_tree.heading(col)['text'] for col in emplacement_tree['columns']]
-#        data = [list(emplacement_tree.item(item)['values']) for item in emplacement_tree.get_children()]
+#        headers = [emplacement_tree.heading(col)["text"] for col in emplacement_tree["columns"]]
+#        data = [list(emplacement_tree.item(item)["values"]) for item in emplacement_tree.get_children()]
 #
 #        if not data:
 #            messagebox.showerror(title="Erreur", message="Le tableau est vide, rien à exporter.")
@@ -3027,15 +3046,15 @@ def page_gestion_ventes():
 #
 #            # Définir le style du tableau
 #            style = TableStyle([
-#                ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
-#                ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
-#                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-#                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-#                ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-#                ('FONTSIZE', (0, 0), (-1, -1), 8),
-#                ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-#                ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-#                ('GRID', (0, 0), (-1, -1), 1, colors.black),
+#                ("BACKGROUND", (0, 0), (-1, 0), colors.grey),
+#                ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+#                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+#                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+#                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+#                ("FONTSIZE", (0, 0), (-1, -1), 8),
+#                ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+#                ("BACKGROUND", (0, 1), (-1, -1), colors.beige),
+#                ("GRID", (0, 0), (-1, -1), 1, colors.black),
 #            ])
 #
 #            # Définir les largeurs de colonne pour une meilleure mise en page
@@ -3044,49 +3063,49 @@ def page_gestion_ventes():
 #            t.setStyle(style)
 #            doc.build([t])
 #
-#            messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans '{output_filename}'")
+#            messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans "{output_filename}"")
 #
 #        except Exception as e:
 #            messagebox.showerror(title="Erreur", message=f"Une erreur est survenue lors de l'exportation: {e}")
 #
-#    emplacement_fm = tk.Frame(champs, bg='gray12')
+#    emplacement_fm = tk.Frame(champs, bg="gray12")
 #    titre = Label(emplacement_fm, text="DONNEES EMPLACEMT (INVESTISSEMEMT & DEPENCES)", font=("TIMES NEW ROMAN", 20),
-#                  bg='gray12', fg='cyan')
+#                  bg="gray12", fg="cyan")
 #    titre.pack(pady=10,ipadx=300)
 #    #titre.place(x=0,y=0,width=1360,height=700)
 #
-#    live = tk.Button(emplacement_fm, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13),
+#    live = tk.Button(emplacement_fm, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13),
 #                     command=forwaard_to_champs)
 #    live.place(x=1319, y=0, width=40)
 #    live.bind("<Enter>", lambda e: live.config(bg="red"))
 #    live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 #
-#    refresh_btn = ctk.CTkButton(emplacement_fm, text="Actualiser", command='display_terrains', height=40)
+#    refresh_btn = ctk.CTkButton(emplacement_fm, text="Actualiser", command="display_terrains", height=40)
 #    refresh_btn.place(x=1215, y=100)
 #
-#    delete_btn = ctk.CTkButton(emplacement_fm, text="Supprimer le donnee", command='delete_terrain', height=40)
+#    delete_btn = ctk.CTkButton(emplacement_fm, text="Supprimer le donnee", command="delete_terrain", height=40)
 #    delete_btn.place(x=1215, y=200)
 #
 #    pdf_button = ctk.CTkButton(emplacement_fm, text="Exporter en PDF", command=save_to_pdf)
 #    pdf_button.place(x=1215, y=500)
 #
 ## # Affichage des ventes et de la sommation
-#    display_frame = tk.Frame(emplacement_fm, bg='gray20', padx=10, pady=10)
-#    #display_frame.pack(expand=True, fill='both', padx=20, pady=80)
+#    display_frame = tk.Frame(emplacement_fm, bg="gray20", padx=10, pady=10)
+#    #display_frame.pack(expand=True, fill="both", padx=20, pady=80)
 #    display_frame.place(x=0, y=90, width=1210, height=700)
 #
 #    #columns =
 #        #(
 #    # "Total_Hectares", "TotalHectares_a_Exploiter", "PH_du_Secteur", "Produits_a_Exploiter", "Surface",
-#        #"Kg_de_semance_hectare", "N_mesure_d_angree", "RECOLTE_ENVISAGEE", "RECOLTE_REEL",
+#        #"Kg_de_semance_hectare", "N_mesure_d_angree", "RECOLTE_ENVISAGEE", "RECOLTE_REEl',
 #        #"Depences_effectuer", "Detail_sur_les_Depences", "Date"
 #    #)
 #
-#    emplacement_tree = ttk.Treeview(display_frame,columns=("Total Hectares", "Total Hectares a Exploiter ", "PH du Secteur", "Produits a Exploiter ", "Surface","Kg de semance/hectare","N* mesure d'angree","RECOLTE ENVISAGEE","RECOLTE REEL","Depences effectuer","Detail sur les Depences ","Date (AAAA-MM-JJ)"),
+#    emplacement_tree = ttk.Treeview(display_frame,columns=("Total Hectares", "Total Hectares a Exploiter ", "PH du Secteur", "Produits a Exploiter ", "Surface","Kg de semance/hectare","N* mesure d"angree","RECOLTE ENVISAGEE","RECOLTE REEl',"Depences effectuer","Detail sur les Depences ","Date (AAAA-MM-JJ)"),
 #                               show="headings")
 #    # Définition des en-têtes de colonnes
 #    #for col in fetch_emplacement():
-#    #    emplacement_tree.heading(col)#, text=col.replace('_', ' ').title())
+#    #    emplacement_tree.heading(col)#, text=col.replace("_", " ").title())
 #    #    emplacement_tree.column(col, width=100)
 #
 #        # Insérer les données de l'exemple dans le tableau
@@ -3100,18 +3119,18 @@ def page_gestion_ventes():
 #    emplacement_tree.heading("Produits a Exploiter ", text="Produits a Exploiter ")
 #    emplacement_tree.heading("Surface", text="Surface")
 #    emplacement_tree.heading("Kg de semance/hectare",text="Kg de semance/hectare")
-#    emplacement_tree.heading("N* mesure d'angree", text="N* mesure d'angree")
+#    emplacement_tree.heading("N* mesure d"angree", text="N* mesure d"angree")
 #    emplacement_tree.heading("RECOLTE ENVISAGEE", text="RECOLTE ENVISAGEE")
-#    emplacement_tree.heading("RECOLTE REEL", text="RECOLTE REEL")
+#    emplacement_tree.heading("RECOLTE REEl', text="RECOLTE REEl')
 #    emplacement_tree.heading("Depences effectuer",text="Depences effectuer")
 #    emplacement_tree.heading("Detail sur les Depences ",text="Detail sur les Depences ")
 #    emplacement_tree.heading("Date (AAAA-MM-JJ)", text="Date (AAAA-MM-JJ)")
 #
-#    emplacement_tree.pack(expand=True, fill='both')
+#    emplacement_tree.pack(expand=True, fill="both")
 #    scrollbar = ttk.Scrollbar(display_frame, orient="horizontal", command=emplacement_tree.xview)
 #    scrollbar.place(x=0, y=580, width=1200, height=23)
 #    emplacement_tree.configure(xscrollcommand=scrollbar.set)
-#    #total_sales_label = Label(emplacement_fm, text="Total des ventes cumulées : 0.00 $", font=("Arial", 20), bg='gray12',fg='yellow')
+#    #total_sales_label = Label(emplacement_fm, text="Total des ventes cumulées : 0.00 Fc", font=("Arial", 20), bg="gray12",fg="yellow")
 #    #total_sales_label.place(x=0, y=0, height=40, width=710)
 #    emplacement_fm.place(x=0, y=0, width=1360, height=700)
 
@@ -3143,10 +3162,10 @@ def page_tableau_de_bord():
 
         # Total des dépenses (intrants)
         cursor.execute(
-            "SELECT SUM(quantite * prix_unitaire) FROM Recoltes_Ventes")  # Exemple de dépenses, à adapter pour les vrais coûts d'intrants
+            "SELECT SUM(quantite * prix_unitaire) FROM Recoltes_Ventes")  # Exemple de dépenses, à adapter pour les vrais coûts d"intrants
         depenses_totales = cursor.fetchone()[0] or 0.0
 
-        # Vous pouvez ajouter d'autres dépenses ici, par exemple:
+        # Vous pouvez ajouter d"autres dépenses ici, par exemple:
         # cursor.execute("SELECT SUM(cout) FROM DépensesIntrants")
 
         benefice_net = ventes_totales - depenses_totales
@@ -3164,45 +3183,45 @@ def page_tableau_de_bord():
 
         # Afficher le résumé financier
         ventes, depenses, benefice = get_financial_summary()
-        ventes_label.configure(text=f"Total des Ventes : {ventes:.2f} $")
-        depenses_label.configure(text=f"Total des Dépenses : {depenses:.2f} $")
-        benefice_label.configure(text=f"Bénéfice Net : {benefice:.2f} $")
+        ventes_label.configure(text=f"Total des Ventes : {ventes:.2f} Fc")
+        depenses_label.configure(text=f"Total des Dépenses : {depenses:.2f} Fc")
+        benefice_label.configure(text=f"Bénéfice Net : {benefice:.2f} Fc")
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
+    page = tk.Frame(champs, bg="gray12", bd=7)
     titre = Label(page, text="TABLEAU DE BORD (FINANCES & INVENTAIRE)", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+                  bg="gray12", fg="cyan")
     titre.pack(pady=10)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
     # Section Récapitulatif Financier
-    financier_frame = tk.LabelFrame(page, text="Récapitulatif Financier", bg='gray20', fg='white', padx=10, pady=10)
-    financier_frame.pack(pady=20, padx=20, fill='x')
+    financier_frame = tk.LabelFrame(page, text="Récapitulatif Financier", bg="gray20", fg="white", padx=10, pady=10)
+    financier_frame.pack(pady=20, padx=20, fill="x")
 
-    ventes_label = Label(financier_frame, text="Total des Ventes : 0.00 $", font=("Arial", 18), bg='gray20', fg='green')
-    ventes_label.pack(anchor='w', pady=5)
+    ventes_label = Label(financier_frame, text="Total des Ventes : 0.00 Fc", font=("Arial", 18), bg="gray20", fg="green")
+    ventes_label.pack(anchor="w", pady=5)
 
-    depenses_label = Label(financier_frame, text="Total des Dépenses : 0.00 $", font=("Arial", 18), bg='gray20',
-                           fg='red')
-    depenses_label.pack(anchor='w', pady=5)
+    depenses_label = Label(financier_frame, text="Total des Dépenses : 0.00 Fc", font=("Arial", 18), bg="gray20",
+                           fg="red")
+    depenses_label.pack(anchor="w", pady=5)
 
-    benefice_label = Label(financier_frame, text="Bénéfice Net : 0.00 $", font=("Arial", 20), bg='gray20', fg='yellow')
-    benefice_label.pack(anchor='w', pady=10)
+    benefice_label = Label(financier_frame, text="Bénéfice Net : 0.00 Fc", font=("Arial", 20), bg="gray20", fg="yellow")
+    benefice_label.pack(anchor="w", pady=10)
 
     # Section Inventaire
-    stock_frame = tk.LabelFrame(page, text="Inventaire des Produits", bg='gray20', fg='white', padx=10, pady=10)
-    stock_frame.pack(pady=20, padx=20, fill='both', expand=True)
+    stock_frame = tk.LabelFrame(page, text="Inventaire des Produits", bg="gray20", fg="white", padx=10, pady=10)
+    stock_frame.pack(pady=20, padx=20, fill="both", expand=True)
 
     stock_tree = ttk.Treeview(stock_frame, columns=("Produit", "Quantité"), show="headings")
     stock_tree.heading("Produit", text="Produit")
     stock_tree.heading("Quantité", text="Quantité en Stock")
-    stock_tree.pack(side=tk.LEFT, fill='both', expand=True)
+    stock_tree.pack(side=tk.LEFT, fill="both", expand=True)
 
     scrollbar = ttk.Scrollbar(stock_frame, orient="vertical", command=stock_tree.yview)
-    scrollbar.pack(side=tk.RIGHT, fill='y')
+    scrollbar.pack(side=tk.RIGHT, fill="y")
     stock_tree.configure(yscrollcommand=scrollbar.set)
 
     display_data()
@@ -3223,7 +3242,7 @@ def get_hectars_option():
         options = [str(row[0]) for row in cursor.fetchall()]
         conn.close()
     except sqlite3.Error as e:
-        print('Erreur BDD lors de la recuperation des doneeL: {e}')
+        print("Erreur BDD lors de la recuperation des doneeL: {e}")
     if not options:
         options = ["4","10","20","30","Autre(a saisir)"]
     return options
@@ -3237,7 +3256,7 @@ def get_produit_option():
         options = [row[0] for row in cursor.fetchall()]
         conn.close()
     except sqlite3.Error as e:
-        print('Erreur BDD lors de la recuperation des doneeL: {e}')
+        print("Erreur BDD lors de la recuperation des doneeL: {e}")
     return options
 def gestion_ferm():
 
@@ -3246,7 +3265,7 @@ def gestion_ferm():
            super().__init__()
            self.title("Application de Gestion de Ferme")
            self.geometry("2000x700+40")
-           self.configure(bg='gray12')
+           self.configure(bg="gray12")
 
            # Initialize the database
            #self.init_db()
@@ -3256,7 +3275,7 @@ def gestion_ferm():
            self.grid_rowconfigure(0, weight=1)
 
            # Main frame for the application content
-           self.main_frame = ctk.CTkFrame(self, bg_color='gray12', fg_color='gray12')
+           self.main_frame = ctk.CTkFrame(self, bg_color="gray12", fg_color="gray12")
            self.main_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
            # Configure the grid within the main frame
@@ -3267,18 +3286,18 @@ def gestion_ferm():
 
            # Title
            titre = ctk.CTkLabel(self.main_frame, text="DONNÉES EMPLACEMENT", font=("TIMES NEW ROMAN", 24),
-                                text_color='cyan')
+                                text_color="cyan")
            titre.grid(row=0, column=0, columnspan=2, pady=10, sticky="n")
 
            # Frame for displaying the table
-           self.display_frame = ctk.CTkFrame(self.main_frame, bg_color='gray20', fg_color='gray20', corner_radius=10)
+           self.display_frame = ctk.CTkFrame(self.main_frame, bg_color="gray20", fg_color="gray20", corner_radius=10)
            self.display_frame.grid(row=1, column=0, padx=10, pady=10, sticky="nsew")
 
            self.display_frame.grid_rowconfigure(0, weight=1)
            self.display_frame.grid_columnconfigure(0, weight=1)
 
            # Frame for the buttons
-           self.button_frame = ctk.CTkFrame(self.main_frame, bg_color='gray12', fg_color='gray12')
+           self.button_frame = ctk.CTkFrame(self.main_frame, bg_color="gray12", fg_color="gray12")
            self.button_frame.grid(row=1, column=1, padx=10, pady=10, sticky="ns")
 
            # Buttons placed using pack() inside the button frame
@@ -3312,22 +3331,22 @@ def gestion_ferm():
                            rowheight=25,
                            fieldbackground="#D3D3D3")
            style.map("Treeview",
-                     background=[('selected', '#528B8B')])
+                     background=[("selected", "#528B8B")])
 
            style.configure("Treeview.Heading",
-                           font=("TIMES NEW ROMAN", 10, 'bold'),
+                           font=("TIMES NEW ROMAN", 10, "bold"),
                            background="gray20",
                            foreground="white",
                            relief="flat")
            style.map("Treeview.Heading",
-                     background=[('active', 'gray20')])
+                     background=[("active", "gray20")])
 
            self.emplacement_tree = ttk.Treeview(self.display_frame,
                                                 columns=("ID","Total Hectares", "Total Hectares a Exploiter",
                                                          "PH du Secteur", "Produits a Exploiter", "Surface",
                                                          "Kg de semance/hectare", "N* mesure d'angree",
-                                                         "RECOLTE ENVISAGEE", "RECOLTE REEL", "Depences effectuer",
-                                                         "Detail sur les Depences", "Date"), show="headings")
+                                                         "RECOLTE ENVISAGEE", "RECOLTE REEl", "Depences effectuer",
+                                                         "Detail sur les Depences","Strategie_et_mesure_aprensdre", "Date"), show="headings")
 
            self.emplacement_tree.heading("ID", text="ID produit")
            self.emplacement_tree.heading("Total Hectares", text="Total Hectares")
@@ -3338,9 +3357,10 @@ def gestion_ferm():
            self.emplacement_tree.heading("Kg de semance/hectare", text="Kg de semence/hectare")
            self.emplacement_tree.heading("N* mesure d'angree", text="N° Mesure d'engrais")
            self.emplacement_tree.heading("RECOLTE ENVISAGEE", text="RÉCOLTE ENVISAGÉE")
-           self.emplacement_tree.heading("RECOLTE REEL", text="RÉCOLTE RÉELLE")
+           self.emplacement_tree.heading("RECOLTE REEl", text="RÉCOLTE RÉELLE")
            self.emplacement_tree.heading("Depences effectuer", text="Dépenses à effectuer")
            self.emplacement_tree.heading("Detail sur les Depences", text="Détail sur les Dépenses")
+           self.emplacement_tree.heading("Strategie_et_mesure_aprensdre", text="Strategie et mesure apprendre")
            self.emplacement_tree.heading("Date", text="Date")
 
            self.emplacement_tree.column("ID", width=30)
@@ -3352,9 +3372,10 @@ def gestion_ferm():
            self.emplacement_tree.column("Kg de semance/hectare", width=120)
            self.emplacement_tree.column("N* mesure d'angree", width=100)
            self.emplacement_tree.column("RECOLTE ENVISAGEE", width=120)
-           self.emplacement_tree.column("RECOLTE REEL", width=120)
+           self.emplacement_tree.column("RECOLTE REEl", width=120)
            self.emplacement_tree.column("Depences effectuer", width=120)
            self.emplacement_tree.column("Detail sur les Depences", width=200)
+           self.emplacement_tree.column("Strategie_et_mesure_aprensdre", width=400)
            self.emplacement_tree.column("Date", width=100)
 
            self.emplacement_tree.grid(row=0, column=0, sticky="nsew")
@@ -3401,7 +3422,7 @@ def gestion_ferm():
            )
 
            if confirmation:
-               item_values = self.emplacement_tree.item(selected_item, 'values')
+               item_values = self.emplacement_tree.item(selected_item, "values")
                row_id = item_values[0]
                conn = sqlite3.connect("my_ferme.db")
                cursor = conn.cursor()
@@ -3427,9 +3448,9 @@ def gestion_ferm():
 
 
            # Labels et champs de saisie pour la nouvelle fenêtre
-           labels = ["chiffre d investissement du projet","Total Hectares","nom_produit","Total Hectares a Exploiter", "PH du Secteur", "Surface", "Kg de semance/hectare",
+           labels = ["Total Hectares","nom_produit","Total Hectares a Exploiter", "PH du Secteur", "Surface", "Kg de semance/hectare",
                "N° Mesure d'engrais", "RECOLTE ENVISAGEE", "RECOLTE REELLE",
-               "Depenses a effectuer", "Detail sur les Depenses", "Date"
+               "Depenses a effectuer", "Detail sur les Depenses", "Strategie_et_mesure_aprensdre", "Date"
            ]
            hectare_option = get_hectars_option()
 
@@ -3449,12 +3470,13 @@ def gestion_ferm():
                     combobox.pack(pady=5, padx=10, anchor="w")
                     self.combobox[text] = combobox
 
-            elif text == "nom_produit":
-                 combobox = ctk.CTkComboBox(scrollable_frame, values=produit_option, width=450)
-                 if produit_option:
-                    combobox.set(produit_option[0])
-                    combobox.pack(pady=5, padx=10, anchor="w")
-                    self.combobox[text] = combobox
+            #elif text == "nom_produit":
+            #     combobox = ctk.CTkComboBox(scrollable_frame, values=produit_option, width=450)
+            #     if produit_option:
+            #        combobox.set(produit_option[0])
+#
+            #     combobox.pack(pady=5, padx=10, anchor="w")
+            #
 
             elif text == "Date":
                 current_datetime = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -3479,11 +3501,10 @@ def gestion_ferm():
 
        def add_data(self, window):
            """Adds new data to the database from the entry fields."""
-           investissement = self.entries["chiffre d investissement du projet"].get()
            total_hectares = self.combobox["Total Hectares"].get()
            total_hectares_exploiter = self.entries["Total Hectares a Exploiter"].get()
            ph = self.entries["PH du Secteur"].get()
-           produits = self.combobox["nom_produit"].get()
+           produits = self.entries["nom_produit"].get()
            surface = self.entries["Surface"].get()
            semence_kg = self.entries["Kg de semance/hectare"].get()
            mesure_angree = self.entries["N° Mesure d'engrais"].get()
@@ -3491,14 +3512,15 @@ def gestion_ferm():
            recolte_reelle = self.entries["RECOLTE REELLE"].get()
            depenses = self.entries["Depenses a effectuer"].get()
            details_depenses = self.entries["Detail sur les Depenses"].get()
+           Strategie_et_mesure_aprensdre = self.entries["Strategie_et_mesure_aprensdre"].get()
            date = self.entries["Date"].get()
            conn = sqlite3.connect("my_ferme.db")
            cursor = conn.cursor()
            cursor.execute("""
-               INSERT INTO Emplacement (investissement,Total_Hectares, TotalHectares_a_Exploiter, PH_du_Secteur, nom_produit, Surface, Kg_de_semance_hectare, N_mesure_d_angree, RECOLTE_ENVISAGEE, RECOLTEREEL, Depences_effectuer, Detail_sur_les_Depences, Date)
+               INSERT INTO Emplacement (Total_Hectares, TotalHectares_a_Exploiter, PH_du_Secteur, nom_produit, Surface, Kg_de_semance_hectare, N_mesure_d_angree, RECOLTE_ENVISAGEE, RECOLTEREEL, Depences_effectuer, Detail_sur_les_Depences,Strategie_et_mesure_aprensdre, Date)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-           """, (investissement,total_hectares, total_hectares_exploiter, ph, produits, surface, semence_kg, mesure_angree,
-                 recolte_envisagee, recolte_reelle, depenses, details_depenses, date))
+           """, (total_hectares, total_hectares_exploiter, ph, produits, surface, semence_kg, mesure_angree,
+                 recolte_envisagee, recolte_reelle, depenses, details_depenses,  Strategie_et_mesure_aprensdre, date))
            conn.commit()
            conn.close()
            messagebox.showinfo("Succès", "Donnée ajoutée avec succès.")
@@ -3511,8 +3533,8 @@ def gestion_ferm():
            """
            Saves the treeview data to a PDF file by asking the user for a save location.
            """
-           headers = [self.emplacement_tree.heading(col)['text'] for col in self.emplacement_tree['columns']]
-           data = [list(self.emplacement_tree.item(item)['values']) for item in self.emplacement_tree.get_children()]
+           headers = [self.emplacement_tree.heading(col)["text"] for col in self.emplacement_tree["columns"]]
+           data = [list(self.emplacement_tree.item(item)["values"]) for item in self.emplacement_tree.get_children()]
 
            if not data:
                messagebox.showerror(title="Erreur", message="Le tableau est vide, rien à exporter.")
@@ -3527,23 +3549,23 @@ def gestion_ferm():
            if not output_filename:
                return None
 
-           header_style = ParagraphStyle('HeaderStyle', alignment=1, fontSize=7, fontName='Helvetica-Bold')
+           header_style = ParagraphStyle("HeaderStyle", alignment=1, fontSize=7, fontName="Helvetica-Bold")
            wrapped_headers = [Paragraph(h, header_style) for h in headers]
            table_data = [wrapped_headers] + data
 
            try:
                doc = SimpleDocTemplate(output_filename, pagesize=landscape(legal))
                style = TableStyle([
-                   ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
-                   ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
-                   ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-                   ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                   ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-                   ('FONTSIZE', (0, 0), (-1, -1), 8),
-                   ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-                   ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-                   ('GRID', (0, 0), (-1, -1), 1, colors.black),
-                   ('WORDWRAP', (0, 0), (-1, -1), 1),
+                   ("BACKGROUND", (0, 0), (-1, 0), colors.grey),
+                   ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+                   ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                   ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                   ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                   ("FONTSIZE", (0, 0), (-1, -1), 8),
+                   ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+                   ("BACKGROUND", (0, 1), (-1, -1), colors.beige),
+                   ("GRID", (0, 0), (-1, -1), 1, colors.black),
+                   ("WORDWRAP", (0, 0), (-1, -1), 1),
                ])
 
                proportional_widths = [0.07, 0.07, 0.08, 0.06, 0.15, 0.06, 0.09, 0.09, 0.10, 0.10, 0.35, 0.10, 0.08]
@@ -3554,7 +3576,7 @@ def gestion_ferm():
                t.setStyle(style)
                (doc.build([t]))
 
-               messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans '{output_filename}'")
+               messagebox.showinfo(title="Succès", message=f"Tableau exporté avec succès dans {output_filename}")
                return output_filename
 
            except Exception as e:
@@ -3566,10 +3588,10 @@ def gestion_ferm():
            pdf_path = self.save_to_pdf()
            if pdf_path:
                try:
-                   if os.name == 'nt':  # For Windows
-                       os.startfile(pdf_path, 'print')
+                   if os.name == "nt":  # For Windows
+                       os.startfile(pdf_path, "print")
                    else:  # For other systems like macOS and Linux
-                       subprocess.Popen(['xdg-open', pdf_path])
+                       subprocess.Popen(["xdg-open", pdf_path])
                except Exception as e:
                    messagebox.showerror(title="Erreur d'impression", message=f"Impossible d'ouvrir le fichier PDF : {e}")
 
@@ -3580,7 +3602,7 @@ def gestion_ferm():
            manage_window.geometry("600x400")
            manage_window.grab_set()
 
-           ctk.CTkLabel(manage_window, text="Fichiers PDF enregistrés", font=("Arial", 16, 'bold')).pack(pady=10)
+           ctk.CTkLabel(manage_window, text="Fichiers PDF enregistrés", font=("Arial", 16, "bold")).pack(pady=10)
 
            # Frame for the treeview
            file_frame = ctk.CTkFrame(manage_window)
@@ -3612,7 +3634,7 @@ def gestion_ferm():
            for item in tree.get_children():
                tree.delete(item)
 
-           pdf_files = [f for f in os.listdir('.') if f.endswith('.pdf')]
+           pdf_files = [f for f in os.listdir(".") if f.endswith(".pdf")]
            for pdf in pdf_files:
                tree.insert("", "end", values=(pdf,))
 
@@ -3623,12 +3645,12 @@ def gestion_ferm():
                messagebox.showerror("Erreur", "Veuillez sélectionner un fichier à ouvrir.")
                return
 
-           file_name = tree.item(selected_item, 'values')[0]
+           file_name = tree.item(selected_item, "values")[0]
            try:
-               if os.name == 'nt':  # For Windows
+               if os.name == "nt":  # For Windows
                    os.startfile(file_name)
                else:  # For other systems like macOS and Linux
-                   subprocess.Popen(['xdg-open', file_name])
+                   subprocess.Popen(["xdg-open", file_name])
            except Exception as e:
                messagebox.showerror("Erreur d'ouverture", f"Impossible d'ouvrir le fichier : {e}")
 
@@ -3639,9 +3661,9 @@ def gestion_ferm():
                messagebox.showerror("Erreur", "Veuillez sélectionner un fichier à supprimer.")
                return
 
-           file_name = tree.item(selected_item, 'values')[0]
+           file_name = tree.item(selected_item, "values")[0]
            confirmation = messagebox.askyesno("Confirmation",
-                                              f"Êtes-vous sûr de vouloir supprimer le fichier '{file_name}' ?")
+                                              f"Êtes-vous sûr de vouloir supprimer le fichier {file_name} ?")
 
            if confirmation:
                try:
@@ -3658,13 +3680,13 @@ def gestion_ferm():
                messagebox.showerror("Erreur", "Veuillez sélectionner un fichier à imprimer.")
                return
 
-           file_name = tree.item(selected_item, 'values')[0]
+           file_name = tree.item(selected_item, "values")[0]
            try:
-               if os.name == 'nt':  # For Windows
-                   os.startfile(file_name, 'print')
+               if os.name == "nt":  # For Windows
+                   os.startfile(file_name, "print")
                else:  # For other systems like macOS and Linux
-                   # On systems other than Windows, the 'print' verb is not standard
-                   subprocess.Popen(['xdg-open', file_name])
+                   # On systems other than Windows, the "print" verb is not standard
+                   subprocess.Popen(["xdg-open", file_name])
                    messagebox.showinfo("Information",
                                        "Le fichier a été ouvert dans votre visionneuse de PDF par défaut. Veuillez utiliser la fonction d'impression de l'application.")
            except Exception as e:
@@ -3688,27 +3710,27 @@ def page_inventaire():
         page.destroy()
         champs.update()
 
-    page = tk.Frame(champs, bg='gray12', bd=7)
-    titre = Label(page, text="TABLEAU DE BORD ET INVENTAIRE GLOBAL", font=("TIMES NEW ROMAN", 20),
-                  bg='gray12', fg='cyan')
+    page = tk.Frame(champs, bg="gray12", bd=7)
+    titre = Label(page, text="TABLEAU DE BORD ET INVENTAIRE GLOBAl", font=("TIMES NEW ROMAN", 20),
+                  bg="gray12", fg="cyan")
     titre.pack(pady=10)
 
-    live = tk.Button(page, text='X', bd=0, bg='gray12', fg='white', font=("Arial", 13), command=forwaard_to_champs)
+    live = tk.Button(page, text="X", bd=0, bg="gray12", fg="white", font=("Arial", 13), command=forwaard_to_champs)
     live.place(x=1319, y=0, width=40)
     live.bind("<Enter>", lambda e: live.config(bg="red"))
     live.bind("<Leave>", lambda e: live.config(bg="gray12"))
 
     notebook = ttk.Notebook(page)
-    notebook.pack(expand=True, fill='both', padx=20, pady=10)
+    notebook.pack(expand=True, fill="both", padx=20, pady=10)
 
-    produits_frame = tk.Frame(notebook, bg='gray20')
+    produits_frame = tk.Frame(notebook, bg="gray20")
     notebook.add(produits_frame, text="Produits")
 
     produits_tree = ttk.Treeview(produits_frame, columns=("Nom", "ID", "Fournisseur"), show="headings")
     produits_tree.heading("Nom", text="Nom du Produit")
     produits_tree.heading("ID", text="ID du Produit")
     produits_tree.heading("Fournisseur", text="Fournisseur")
-    produits_tree.pack(fill='both', expand=True, padx=10, pady=10)
+    produits_tree.pack(fill="both", expand=True, padx=10, pady=10)
 
     def display_produits():
         for item in produits_tree.get_children():
@@ -3723,7 +3745,7 @@ def page_inventaire():
 
     display_produits()
 
-    recoltes_frame = tk.Frame(notebook, bg='gray20')
+    recoltes_frame = tk.Frame(notebook, bg="gray20")
     notebook.add(recoltes_frame, text="Récoltes & Ventes")
 
     recoltes_tree = ttk.Treeview(recoltes_frame,
@@ -3732,10 +3754,10 @@ def page_inventaire():
     recoltes_tree.heading("ID", text="ID Récolte")
     recoltes_tree.heading("Produit", text="Produit")
     recoltes_tree.heading("Quantité", text="Quantité")
-    recoltes_tree.heading("Prix Unitaire", text="Prix Unitaire ($)")
-    recoltes_tree.heading("Total", text="Montant Total ($)")
+    recoltes_tree.heading("Prix Unitaire", text="Prix Unitaire (Fc)")
+    recoltes_tree.heading("Total", text="Montant Total (Fc)")
     recoltes_tree.heading("Date", text="Date de Récolte")
-    recoltes_tree.pack(fill='both', expand=True, padx=10, pady=10)
+    recoltes_tree.pack(fill="both", expand=True, padx=10, pady=10)
 
     def display_recoltes():
         for item in recoltes_tree.get_children():
@@ -3750,7 +3772,7 @@ def page_inventaire():
 
     display_recoltes()
 
-    intrants_frame = tk.Frame(notebook, bg='gray20')
+    intrants_frame = tk.Frame(notebook, bg="gray20")
     notebook.add(intrants_frame, text="Intrants")
 
     intrants_tree = ttk.Treeview(intrants_frame,
@@ -3762,7 +3784,7 @@ def page_inventaire():
     intrants_tree.heading("Unité", text="Unité")
     intrants_tree.heading("Date d'Achat", text="Date d'Achat")
     intrants_tree.heading("Fournisseur", text="Fournisseur")
-    intrants_tree.pack(fill='both', expand=True, padx=10, pady=10)
+    intrants_tree.pack(fill="both", expand=True, padx=10, pady=10)
 
     def display_intrants():
         for item in intrants_tree.get_children():
@@ -3777,7 +3799,7 @@ def page_inventaire():
 
     display_intrants()
 
-    terrains_frame = tk.Frame(notebook, bg='gray20')
+    terrains_frame = tk.Frame(notebook, bg="gray20")
     notebook.add(terrains_frame, text="Terrains")
 
     terrains_tree = ttk.Treeview(terrains_frame, columns=("ID", "Nom", "Superficie", "Unité", "Localisation"),
@@ -3787,7 +3809,7 @@ def page_inventaire():
     terrains_tree.heading("Superficie", text="Superficie")
     terrains_tree.heading("Unité", text="Unité")
     terrains_tree.heading("Localisation", text="Localisation")
-    terrains_tree.pack(fill='both', expand=True, padx=10, pady=10)
+    terrains_tree.pack(fill="both", expand=True, padx=10, pady=10)
 
     def display_terrains():
         for item in terrains_tree.get_children():
@@ -3802,7 +3824,7 @@ def page_inventaire():
 
     display_terrains()
 
-    travailleurs_frame = tk.Frame(notebook, bg='gray20')
+    travailleurs_frame = tk.Frame(notebook, bg="gray20")
     notebook.add(travailleurs_frame, text="Travailleurs")
 
     travailleurs_tree = ttk.Treeview(travailleurs_frame, columns=("ID", "Nom", "Prénom", "Poste"), show="headings")
@@ -3810,7 +3832,7 @@ def page_inventaire():
     travailleurs_tree.heading("Nom", text="Nom")
     travailleurs_tree.heading("Prénom", text="Prénom")
     travailleurs_tree.heading("Poste", text="Poste")
-    travailleurs_tree.pack(fill='both', expand=True, padx=10, pady=10)
+    travailleurs_tree.pack(fill="both", expand=True, padx=10, pady=10)
 
     def display_travailleurs():
         for item in travailleurs_tree.get_children():
@@ -3832,7 +3854,7 @@ def page_inventaire():
     #    app = FermeApp()
     #    app.mainloop()
 
-imframe = Frame(champs, bg='gray')
+imframe = Frame(champs, bg="gray")
 
 ## Création et placement des boutons
 y_position = 0
@@ -3842,7 +3864,7 @@ image_width = 100
 image_height = 56
 #
 
-# Création d'un Canvas et d'une Scrollbar
+# Création d"un Canvas et d"une Scrollbar
 container = Frame(imframe, bg="#f0f0f0")
 # container.pack(fill="both", expand=True)
 container.place(x=0, y=y_position, width=button_width, height=button_height)
@@ -3887,7 +3909,7 @@ button_info = {
             "command": lambda: page_terrains_enregistrements()},
     "bt7": {"text": "                             LOGISTIQUE", "path": "MY_IMAGES/finance.png",
             "command": lambda: page_logistique()},
-    "bt8": {"text": "                             INVENTAIRE GLOBAL", "path": "MY_IMAGES/inventaire.png",
+    "bt8": {"text": "                             INVENTAIRE GLOBAl", "path": "MY_IMAGES/inventaire.png",
             "command": lambda: page_inventaire()},
     "bt9": {"text": "                             GESTION DES VENTES", "path": "MY_IMAGES/ajouter-un-panier.png",
             "command": lambda: page_gestion_ventes()},
@@ -3911,7 +3933,7 @@ def get_image(path, width, height):
         images_cache[key] = tk_image
         return tk_image
     except FileNotFoundError:
-        print(f"Erreur: Le fichier image '{path}' n'a pas été trouvé.")
+        print(f"Erreur: Le fichier image {path} n'a pas été trouvé.")
         return None
 
 
@@ -3947,9 +3969,9 @@ database()
 #page_produits()
 #page_logistique() non utilier
 #page_terrains_enregistrements()
-#gestion_ferm()
+gestion_ferm()
 #page_inventaire()
 #RecolteVentePage()
 #page_gestion_ventes() non utoliser. a changer au future
-#message_box(message='wewa kabanga')
+#message_box(message="wewa kabanga")
 champs.mainloop()

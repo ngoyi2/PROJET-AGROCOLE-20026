@@ -340,15 +340,15 @@ class TableauDeBordGlobal:
         ctk.CTkLabel(indicators_frame, text="Indicateurs Financiers", font=("Arial", 18, "bold"),
                      text_color='white').pack(pady=5)
 
-        self.total_ventes_label = ctk.CTkLabel(indicators_frame, text="Total Ventes: 0.00 $", font=("Arial", 16),
+        self.total_ventes_label = ctk.CTkLabel(indicators_frame, text="Total Ventes: 0.00 fc", font=("Arial", 16),
                                                text_color='white')
         self.total_ventes_label.pack(anchor='w', pady=5, padx=10)
 
-        self.total_depenses_label = ctk.CTkLabel(indicators_frame, text="Total Dépenses: 0.00 $", font=("Arial", 16),
+        self.total_depenses_label = ctk.CTkLabel(indicators_frame, text="Total Dépenses: 0.00 fc", font=("Arial", 16),
                                                  text_color='white')
         self.total_depenses_label.pack(anchor='w', pady=5, padx=10)
 
-        self.benefice_net_label = ctk.CTkLabel(indicators_frame, text="Bénéfice Net: 0.00 $",
+        self.benefice_net_label = ctk.CTkLabel(indicators_frame, text="Bénéfice Net: 0.00 fc",
                                                font=("Arial", 16, "bold"))
         self.benefice_net_label.pack(anchor='w', pady=10, padx=10)
 
@@ -368,7 +368,7 @@ class TableauDeBordGlobal:
         self.libelle_entry = ctk.CTkEntry(form_depense_frame, width=200, font=("Arial", 14))
         self.libelle_entry.grid(row=0, column=1, padx=5, pady=5)
 
-        ctk.CTkLabel(form_depense_frame, text="Montant ($):", font=("Arial", 14), text_color='white').grid(row=1,
+        ctk.CTkLabel(form_depense_frame, text="Montant (fc):", font=("Arial", 14), text_color='white').grid(row=1,
                                                                                                            column=0,
                                                                                                            sticky='w',
                                                                                                            padx=5)
@@ -395,8 +395,8 @@ class TableauDeBordGlobal:
         total_depenses = self.db.get_total_depenses()
         benefice_net = total_ventes - total_depenses
 
-        self.total_ventes_label.configure(text=f"Total Ventes: {total_ventes:.2f} $")
-        self.total_depenses_label.configure(text=f"Total Dépenses: {total_depenses:.2f} $")
+        self.total_ventes_label.configure(text=f"Total Ventes: {total_ventes:.2f} fc")
+        self.total_depenses_label.configure(text=f"Total Dépenses: {total_depenses:.2f} fc")
 
         # Changement de couleur du bénéfice net en fonction du résultat
         if benefice_net >= 0:
