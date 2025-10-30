@@ -3969,7 +3969,7 @@ database()
 #page_produits()
 #page_logistique() non utilier
 #page_terrains_enregistrements()
-gestion_ferm()
+#gestion_ferm()
 #page_inventaire()
 #RecolteVentePage()
 #page_gestion_ventes() non utoliser. a changer au future
